@@ -14,8 +14,15 @@ class CustomTextInput extends StatelessWidget {
     var theme = CustomTheme.of(context);
     return SizedBox.fromSize(
       size: Size(336.w, 48.h),
-      child: ColoredBox(
-        color: CustomTheme.of(context).palette.block,
+      child: Container(
+        decoration: BoxDecoration(
+          color: theme.palette.block,
+          borderRadius: BorderRadius.circular(10.r),
+          border: Border.all(
+            width: 1.r,
+            color: theme.palette.border,
+          ),
+        ),
         child: TextField(
           style: CustomStyles.nunitoRegular12.copyWith(
             color: theme.palette.text,
@@ -64,8 +71,15 @@ class CustomPasswordInput extends StatelessWidget {
     var theme = CustomTheme.of(context);
     return SizedBox.fromSize(
       size: Size(336.w, 48.h),
-      child: ColoredBox(
-        color: CustomTheme.of(context).palette.block,
+      child: Container(
+        decoration: BoxDecoration(
+          color: theme.palette.block,
+          borderRadius: BorderRadius.circular(10.r),
+          border: Border.all(
+            width: 1.r,
+            color: theme.palette.border,
+          ),
+        ),
         child: TextField(
           obscureText: true,
           obscuringCharacter: '*',
