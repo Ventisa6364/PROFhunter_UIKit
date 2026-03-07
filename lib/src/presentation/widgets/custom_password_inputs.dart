@@ -32,7 +32,7 @@ class _CustomPasswordInputState extends State<CustomPasswordInput> {
           border: Border.all(width: 1.r, color: theme.palette.border),
         ),
         child: TextField(
-          obscureText: true,
+          obscureText: _isObscured,
           obscuringCharacter: '*',
           style: CustomStyles.nunitoRegular12.copyWith(
             color: theme.palette.text,
