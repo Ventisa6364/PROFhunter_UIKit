@@ -22,7 +22,7 @@ class DarkPalette extends Palette {
 
   @override
   // TODO: implement text
-  Color get text => .new(0xffE0E0E0);
+  Color get text => .new(0xffFFFFFF);
 
   @override
   // TODO: implement hintText
