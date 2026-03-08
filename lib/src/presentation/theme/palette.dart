@@ -10,6 +10,7 @@ abstract class Palette {
   abstract final Color green;
   abstract final Color green2;
   abstract final Color icon;
+  abstract final Color onBlue;
   abstract final Color orange;
   abstract final Color purple;
   abstract final Color lightGreen;
@@ -83,6 +84,10 @@ class DarkPalette extends Palette {
   @override
   //orange
   Color get orange => .new(0xffffb74c);
+
+  @override
+  // TODO: implement onBlue
+  Color get onBlue => .new(0xffFDFBF7);
 }
 
 class LightPalette extends Palette {
@@ -149,4 +154,8 @@ class LightPalette extends Palette {
   @override
   //orange
   Color get orange => .new(0xfffb8c00);
+
+  @override
+  //onBlue
+  Color get onBlue => .new(0xffFDFBF7);
 }
