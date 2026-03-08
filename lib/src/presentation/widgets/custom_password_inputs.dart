@@ -29,13 +29,13 @@ class _CustomPasswordInputState extends State<CustomPasswordInput> {
   Widget build(BuildContext context) {
     var theme = CustomTheme.of(context);
     return Column(
+      mainAxisAlignment: .start,
       children: [
         Text(
           widget.label,
           style: CustomStyles.nunitoMedium14.copyWith(
             color: theme.palette.textSecondary,
           ),
-          textAlign: .start,
         ),
         SizedBox.fromSize(
           size: Size(336.w, 48.h),
