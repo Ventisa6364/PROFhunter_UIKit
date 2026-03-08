@@ -5,7 +5,6 @@ import 'package:profhunteruikit/uikit.dart';
 abstract class BaseCustomButton extends StatelessWidget {
   final Color backgroundColor;
   final Color? disabledBackgroundColor;
-  final Color textColor;
   final TextStyle textStyle;
   final String text;
   final Function()? onPressed;
@@ -16,7 +15,6 @@ abstract class BaseCustomButton extends StatelessWidget {
     required this.onPressed,
     required this.backgroundColor,
     required this.disabledBackgroundColor,
-    required this.textColor,
     required this.textStyle,
     required this.text,
     required this.theme,
@@ -38,7 +36,6 @@ class CustomButton extends BaseCustomButton {
     required super.onPressed,
     required super.backgroundColor,
     required super.disabledBackgroundColor,
-    required super.textColor,
     required super.textStyle,
     required super.text,
     required super.theme,
@@ -60,11 +57,10 @@ class CustomButton extends BaseCustomButton {
     required super.theme,
   }) : super(
          backgroundColor: theme.palette.blue,
-         textColor: theme.palette.text,
          textStyle: CustomStyles.nunitoMedium16.copyWith(
-           color: theme.palette.text,
+           color: theme.palette.onBlue,
          ),
-         disabledBackgroundColor: theme.palette.block,
+         disabledBackgroundColor: theme.palette.blue.withAlpha(0x88),
        );
 
   CustomButton.error({
@@ -74,7 +70,6 @@ class CustomButton extends BaseCustomButton {
     required super.theme,
   }) : super(
          backgroundColor: theme.palette.block,
-         textColor: theme.palette.error,
          textStyle: CustomStyles.nunitoMedium16.copyWith(
            color: theme.palette.error,
          ),
@@ -88,7 +83,6 @@ class CustomButton extends BaseCustomButton {
     required super.theme,
   }) : super(
          backgroundColor: theme.palette.block,
-         textColor: theme.palette.text,
          textStyle: CustomStyles.nunitoMedium16.copyWith(
            color: theme.palette.text,
          ),
