@@ -59,12 +59,12 @@ class CustomButton extends BaseCustomButton {
     required super.text,
     required super.theme,
   }) : super(
-         backgroundColor: theme.palette.button,
+         backgroundColor: theme.palette.blue,
          textColor: theme.palette.text,
          textStyle: CustomStyles.nunitoMedium16.copyWith(
            color: theme.palette.text,
          ),
-         disabledBackgroundColor: theme.palette.buttonInactive,
+         disabledBackgroundColor: theme.palette.block,
        );
 
   CustomButton.error({

@@ -35,7 +35,7 @@ class CustomTextInput extends StatelessWidget {
             fillColor: theme.palette.block,
             hintText: textHint,
             hintStyle: CustomStyles.nunitoRegular12.copyWith(
-              color: theme.palette.hint,
+              color: theme.palette.textSecondary,
             ),
             enabledBorder: OutlineInputBorder(
               borderSide: BorderSide(

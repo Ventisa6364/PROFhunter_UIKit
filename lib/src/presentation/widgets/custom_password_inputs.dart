@@ -45,7 +45,7 @@ class _CustomPasswordInputState extends State<CustomPasswordInput> {
             fillColor: theme.palette.block,
             hintText: 'password',
             hintStyle: CustomStyles.nunitoRegular12.copyWith(
-              color: theme.palette.hint,
+              color: theme.palette.textSecondary,
             ),
             enabledBorder: OutlineInputBorder(
               borderSide: BorderSide(width: 1.r, color: theme.palette.border),
