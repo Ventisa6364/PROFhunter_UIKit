@@ -25,6 +25,7 @@ class CustomTextInput extends StatelessWidget {
           style: CustomStyles.nunitoMedium14.copyWith(
             color: theme.palette.textSecondary,
           ),
+          textAlign: .start,
         ),
         SizedBox.fromSize(
           size: Size(336.w, 48.h),
