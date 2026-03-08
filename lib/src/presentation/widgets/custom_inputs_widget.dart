@@ -18,7 +18,7 @@ class CustomTextInput extends StatelessWidget {
   Widget build(BuildContext context) {
     var theme = CustomTheme.of(context);
     return Column(
-      mainAxisAlignment: .start,
+      crossAxisAlignment: .start,
       children: [
         Text(
           label,
