@@ -9,6 +9,8 @@ abstract class BaseCustomButton extends StatelessWidget {
   final String text;
   final Function()? onPressed;
   final CustomTheme theme;
+  final double width;
+  final double height;
 
   const BaseCustomButton({
     super.key,
@@ -18,13 +20,9 @@ abstract class BaseCustomButton extends StatelessWidget {
     required this.textStyle,
     required this.text,
     required this.theme,
+    required this.width,
+    required this.height,
   });
-
-  @protected
-  double get width;
-
-  @protected
-  double get height;
 
   @protected
   EdgeInsetsDirectional get padding;
@@ -39,22 +37,20 @@ class CustomButton extends BaseCustomButton {
     required super.textStyle,
     required super.text,
     required super.theme,
+    required super.width,
+    required super.height,
   });
 
   @override
-  double get height => 48.h;
-
-  @override
   EdgeInsetsDirectional get padding => .all(13.r);
-
-  @override
-  double get width => 336.w;
 
   CustomButton.filled({
     super.key,
     required super.onPressed,
     required super.text,
     required super.theme,
+    required super.height,
+    required super.width,
   }) : super(
          backgroundColor: theme.palette.blue,
          textStyle: CustomStyles.nunitoMedium16.copyWith(
@@ -68,6 +64,8 @@ class CustomButton extends BaseCustomButton {
     required super.onPressed,
     required super.text,
     required super.theme,
+    required super.height,
+    required super.width,
   }) : super(
          backgroundColor: theme.palette.block,
          textStyle: CustomStyles.nunitoMedium16.copyWith(
@@ -81,6 +79,8 @@ class CustomButton extends BaseCustomButton {
     required super.onPressed,
     required super.text,
     required super.theme,
+    required super.height,
+    required super.width,
   }) : super(
          backgroundColor: theme.palette.block,
          textStyle: CustomStyles.nunitoMedium16.copyWith(
@@ -122,15 +122,14 @@ class CustomIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-        onTap: onTap,
-        child: SizedBox.square(
-          dimension: 40.r,
-          child: ColoredBox(
-            color: CustomTheme.of(context).palette.block,
-            child: Icon(icon),
-          ),
+      onTap: onTap,
+      child: SizedBox.square(
+        dimension: 40.r,
+        child: ColoredBox(
+          color: CustomTheme.of(context).palette.block,
+          child: Icon(icon),
         ),
-
+      ),
     );
   }
 }
