@@ -48,7 +48,14 @@ class _CustomSelectorWidgetState extends State<CustomSelectorWidget> {
                 hintStyle: CustomStyles.nunitoMedium18.copyWith(
                   color: theme.palette.textSecondary,
                 ),
-                border: OutlineInputBorder(
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(
+                    width: 1.r,
+                    color: theme.palette.border,
+                  ),
+                  borderRadius: .circular(10.r),
+                ),
+                focusedBorder: OutlineInputBorder(
                   borderSide: BorderSide(
                     width: 1.r,
                     color: theme.palette.border,
