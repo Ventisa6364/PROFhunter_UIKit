@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:profhunteruikit/src/presentation/typography/custom_styles.dart';
+import 'package:profhunteruikit/uikit.dart';
 
 class CustomSelectorWidget extends StatefulWidget {
   final List<String> selectList;
   final String label;
   final ValueChanged<String?> onChanged;
 
-  const CustomSelectorWidget({super.key, required this.selectList, required this.label, required this.onChanged});
+  const CustomSelectorWidget({
+    super.key,
+    required this.selectList,
+    required this.label,
+    required this.onChanged,
+  });
 
   @override
   State<CustomSelectorWidget> createState() => _CustomSelectorWidgetState();
@@ -16,23 +24,54 @@ class _CustomSelectorWidgetState extends State<CustomSelectorWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return DropdownButtonFormField<String>(
-      decoration: InputDecoration(
-        labelText: widget.label,
-        border: OutlineInputBorder(),
+    var theme = CustomTheme.of(context);
+    return Center(
+      child: Column(
+        crossAxisAlignment: .start,
+        children: [
+          Text(
+            widget.label,
+            style: CustomStyles.nunitoMedium18.copyWith(
+              color: theme.palette.textSecondary,
+            ),
+            textAlign: .start,
+          ),
+          Container(
+            decoration: BoxDecoration(
+              color: theme.palette.block,
+              borderRadius: BorderRadius.circular(10.r),
+              border: Border.all(width: 1.r, color: theme.palette.border),
+            ),
+            child: DropdownButtonFormField<String>(
+              decoration: InputDecoration(
+                hintText: widget.label,
+                hintStyle: CustomStyles.nunitoMedium18.copyWith(
+                  color: theme.palette.textSecondary,
+                ),
+                border: OutlineInputBorder(
+                  borderSide: BorderSide(
+                    width: 1.r,
+                    color: theme.palette.border,
+                  ),
+                  borderRadius: .circular(10.r),
+                ),
+              ),
+              onChanged: (newValue) {
+                setState(() {
+                  selectedValue = newValue;
+                });
+                widget.onChanged(newValue);
+              },
+              items: widget.selectList.map((String value) {
+                return DropdownMenuItem<String>(
+                  value: value,
+                  child: Row(children: [Text(value)]),
+                );
+              }).toList(),
+            ),
+          ),
+        ],
       ),
-      onChanged: (newValue) {
-        setState(() {
-          selectedValue = newValue;
-        });
-        widget.onChanged(newValue);
-      },
-      items: widget.selectList.map((String value) {
-        return DropdownMenuItem<String>(
-          value: value,
-          child: Row(children: [Text(value)]),
-        );
-      }).toList(),
     );
   }
 }
