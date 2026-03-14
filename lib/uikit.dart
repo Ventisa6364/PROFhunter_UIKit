@@ -11,3 +11,4 @@ export 'src/presentation/theme/extension.dart';
 export 'src/presentation/widgets/custom_button.dart';
 export 'src/presentation/widgets/custom_inputs_widget.dart';
 export 'src/presentation/widgets/custom_password_inputs.dart';
+export 'src/presentation/widgets/custom_selector_widget.dart';
