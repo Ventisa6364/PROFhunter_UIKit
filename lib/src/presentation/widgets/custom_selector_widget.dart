@@ -6,21 +6,22 @@ class CustomSelectorWidget extends StatefulWidget {
   final List<String> selectList;
   final String label;
   final ValueChanged<String?> onChanged;
+  final double width;
 
   const CustomSelectorWidget({
     super.key,
     required this.selectList,
     required this.label,
     required this.onChanged,
+    required this.width,
   });
 
   @override
-  State<CustomSelectorWidget> createState() => _CustomSelectorWidgetState();
+  State<CustomSelectorWidget> createState() =>
+      _CustomSelectorWidgetState();
 }
 
 class _CustomSelectorWidgetState extends State<CustomSelectorWidget> {
-  String? selectedValue;
-
   @override
   Widget build(BuildContext context) {
     var theme = CustomTheme.of(context);
@@ -41,13 +42,30 @@ class _CustomSelectorWidgetState extends State<CustomSelectorWidget> {
               borderRadius: BorderRadius.circular(10.r),
               border: Border.all(width: 1.r, color: theme.palette.border),
             ),
-            child: DropdownButtonFormField<String>(
-              borderRadius: BorderRadius.circular(16),
-              decoration: InputDecoration(
-                hintText: widget.label,
-                hintStyle: CustomStyles.nunitoRegular12.copyWith(
+            child: DropdownMenu(
+              width: widget.width,
+              hintText: widget.label,
+              dropdownMenuEntries: widget.selectList
+                  .map(
+                    (value) => DropdownMenuEntry(
+                      value: value,
+                      label: value,
+                      style: ButtonStyle(
+                        textStyle: WidgetStatePropertyAll(
+                          CustomStyles.nunitoMedium18.copyWith(
+                            color: theme.palette.text,
+                          ),
+                        ),
+                      ),
+                    ),
+                  )
+                  .toList(),
+              inputDecorationTheme: InputDecorationTheme(
+                hintStyle: CustomStyles.nunitoMedium18.copyWith(
                   color: theme.palette.textSecondary,
                 ),
+                filled: true,
+                fillColor: theme.palette.block,
                 enabledBorder: OutlineInputBorder(
                   borderSide: BorderSide(
                     width: 1.r,
@@ -63,27 +81,17 @@ class _CustomSelectorWidgetState extends State<CustomSelectorWidget> {
                   borderRadius: .circular(10.r),
                 ),
               ),
-              onChanged: (newValue) {
-                setState(() {
-                  selectedValue = newValue;
-                });
-                widget.onChanged(newValue);
-              },
-              items: widget.selectList.map((String value) {
-                return DropdownMenuItem<String>(
-                  value: value,
-                  child: Row(
-                    children: [
-                      Text(
-                        value,
-                        style: CustomStyles.nunitoMedium18.copyWith(
-                          color: theme.palette.textSecondary,
-                        ),
-                      ),
-                    ],
+              menuStyle: MenuStyle(
+                backgroundColor: WidgetStatePropertyAll(
+                  theme.palette.background,
+                ),
+                elevation: WidgetStatePropertyAll(4),
+                shape: WidgetStatePropertyAll(
+                  RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
                   ),
-                );
-              }).toList(),
+                ),
+              ),
             ),
           ),
         ],
