@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:profhunteruikit/src/presentation/typography/custom_styles.dart';
 import 'package:profhunteruikit/uikit.dart';
 
 class CustomSelectorWidget extends StatefulWidget {
@@ -43,9 +42,10 @@ class _CustomSelectorWidgetState extends State<CustomSelectorWidget> {
               border: Border.all(width: 1.r, color: theme.palette.border),
             ),
             child: DropdownButtonFormField<String>(
+              borderRadius: BorderRadius.circular(16),
               decoration: InputDecoration(
                 hintText: widget.label,
-                hintStyle: CustomStyles.nunitoMedium18.copyWith(
+                hintStyle: CustomStyles.nunitoRegular12.copyWith(
                   color: theme.palette.textSecondary,
                 ),
                 enabledBorder: OutlineInputBorder(
@@ -72,7 +72,16 @@ class _CustomSelectorWidgetState extends State<CustomSelectorWidget> {
               items: widget.selectList.map((String value) {
                 return DropdownMenuItem<String>(
                   value: value,
-                  child: Row(children: [Text(value)]),
+                  child: Row(
+                    children: [
+                      Text(
+                        value,
+                        style: CustomStyles.nunitoMedium18.copyWith(
+                          color: theme.palette.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
                 );
               }).toList(),
             ),

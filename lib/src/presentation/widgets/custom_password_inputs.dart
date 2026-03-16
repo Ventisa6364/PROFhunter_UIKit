@@ -3,14 +3,16 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:profhunteruikit/uikit.dart';
 
 class CustomPasswordInput extends StatefulWidget {
-  final TextEditingController passwordController;
+  final TextEditingController _passwordController;
+  final String textHint;
   final String label;
 
   const CustomPasswordInput({
-    required this.passwordController,
     super.key,
+    required TextEditingController controller,
+    required this.textHint,
     required this.label,
-  });
+  }) : _passwordController = controller;
 
   @override
   State<CustomPasswordInput> createState() => _CustomPasswordInputState();
@@ -51,13 +53,13 @@ class _CustomPasswordInputState extends State<CustomPasswordInput> {
               style: CustomStyles.nunitoMedium16.copyWith(
                 color: theme.palette.text,
               ),
-              controller: widget.passwordController,
+              controller: widget._passwordController,
               decoration: InputDecoration(
                 contentPadding: .symmetric(horizontal: 12.w, vertical: 16.h),
                 filled: true,
                 isDense: true,
                 fillColor: theme.palette.block,
-                hintText: 'password',
+                hintText: widget.textHint,
                 hintStyle: CustomStyles.nunitoRegular12.copyWith(
                   color: theme.palette.textSecondary,
                 ),

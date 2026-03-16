@@ -7,9 +7,9 @@ class CustomTextInput extends StatelessWidget {
   final String textHint;
   final String label;
 
-  const CustomTextInput(
-    TextEditingController controller, {
+  const CustomTextInput({
     super.key,
+    required TextEditingController controller,
     required this.textHint,
     required this.label,
   }) : _controller = controller;
