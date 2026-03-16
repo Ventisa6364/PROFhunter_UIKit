@@ -44,7 +44,7 @@ class _CustomSelectorWidgetState extends State<CustomSelectorWidget> {
             ),
             child: DropdownMenu(
               width: widget.width,
-              hintText: widget.label,
+              initialSelection: widget.selectList.first,
               dropdownMenuEntries: widget.selectList
                   .map(
                     (value) => DropdownMenuEntry(
@@ -61,9 +61,6 @@ class _CustomSelectorWidgetState extends State<CustomSelectorWidget> {
                   )
                   .toList(),
               inputDecorationTheme: InputDecorationTheme(
-                hintStyle: CustomStyles.nunitoMedium18.copyWith(
-                  color: theme.palette.textSecondary,
-                ),
                 filled: true,
                 fillColor: theme.palette.block,
                 enabledBorder: OutlineInputBorder(
