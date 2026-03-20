@@ -7,6 +7,7 @@ class CustomSelectorWidget extends StatefulWidget {
   final String label;
   final ValueChanged<String?> onChanged;
   final double width;
+  final String? selectedValue;
 
   const CustomSelectorWidget({
     super.key,
@@ -14,11 +15,11 @@ class CustomSelectorWidget extends StatefulWidget {
     required this.label,
     required this.onChanged,
     required this.width,
+    required this.selectedValue,
   });
 
   @override
-  State<CustomSelectorWidget> createState() =>
-      _CustomSelectorWidgetState();
+  State<CustomSelectorWidget> createState() => _CustomSelectorWidgetState();
 }
 
 class _CustomSelectorWidgetState extends State<CustomSelectorWidget> {
@@ -44,7 +45,7 @@ class _CustomSelectorWidgetState extends State<CustomSelectorWidget> {
             ),
             child: DropdownMenu(
               width: widget.width,
-              initialSelection: widget.selectList.first,
+              initialSelection: widget.selectedValue,
               textStyle: CustomStyles.nunitoMedium18.copyWith(
                 color: theme.palette.text,
               ),
@@ -58,10 +59,13 @@ class _CustomSelectorWidgetState extends State<CustomSelectorWidget> {
                         style: CustomStyles.nunitoMedium18.copyWith(
                           color: theme.palette.text,
                         ),
-                        ),
                       ),
-                    )
+                    ),
+                  )
                   .toList(),
+              onSelected: (value) {
+                widget.onChanged(value);
+              },
               inputDecorationTheme: InputDecorationTheme(
                 filled: true,
                 fillColor: theme.palette.block,
