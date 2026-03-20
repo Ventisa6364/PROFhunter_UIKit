@@ -45,20 +45,22 @@ class _CustomSelectorWidgetState extends State<CustomSelectorWidget> {
             child: DropdownMenu(
               width: widget.width,
               initialSelection: widget.selectList.first,
+              textStyle: CustomStyles.nunitoMedium18.copyWith(
+                color: theme.palette.text,
+              ),
               dropdownMenuEntries: widget.selectList
                   .map(
                     (value) => DropdownMenuEntry(
                       value: value,
                       label: value,
-                      style: ButtonStyle(
-                        textStyle: WidgetStatePropertyAll(
-                          CustomStyles.nunitoMedium18.copyWith(
-                            color: theme.palette.text,
-                          ),
+                      labelWidget: Text(
+                        value,
+                        style: CustomStyles.nunitoMedium18.copyWith(
+                          color: theme.palette.text,
+                        ),
                         ),
                       ),
-                    ),
-                  )
+                    )
                   .toList(),
               inputDecorationTheme: InputDecorationTheme(
                 filled: true,
