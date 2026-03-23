@@ -21,7 +21,7 @@ class ChipsWidget extends StatelessWidget {
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(width: 4.r, color: theme.palette.border),
+        border: Border.all(width: 1.r, color: theme.palette.border),
       ),
       child: Padding(
           padding: .symmetric(horizontal: 12.w, vertical: 8.h),
