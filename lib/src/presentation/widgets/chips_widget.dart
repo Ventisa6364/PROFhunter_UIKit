@@ -18,18 +18,16 @@ class ChipsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     var theme = CustomTheme.of(context);
     return Container(
-      // width: 100.w,
-      // height: 40.h,
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(width: 1.r, color: theme.palette.border),
+        border: Border.all(width: 4.r, color: theme.palette.border),
       ),
       child: Padding(
-          padding: .symmetric(horizontal: 20.w, vertical: 8.h),
+          padding: .symmetric(horizontal: 12.w, vertical: 8.h),
           child: Text(
             text,
-            style: CustomStyles.nunitoMedium18.copyWith(color: textColor),
+            style: CustomStyles.nunitoRegular12.copyWith(color: textColor),
           ),
         ),
     );
