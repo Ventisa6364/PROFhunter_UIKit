@@ -29,7 +29,7 @@ class BulletList extends StatelessWidget {
                   Expanded(
                     child: Text(
                       item,
-                      style: CustomStyles.nunitoMedium18.copyWith(
+                      style: CustomStyles.nunitoMedium16.copyWith(
                         color: theme.palette.text,
                       ),
                     ),
