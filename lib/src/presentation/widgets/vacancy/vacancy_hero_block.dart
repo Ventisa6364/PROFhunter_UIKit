@@ -25,7 +25,6 @@ class VacancyHeroBlock extends StatelessWidget {
       padding: .all(20.r),
       decoration: BoxDecoration(
         color: theme.palette.block,
-        borderRadius: .circular(24.r),
         boxShadow: [
           BoxShadow(
             color: theme.palette.block,
