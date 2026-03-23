@@ -4,16 +4,16 @@ import 'package:profhunteruikit/uikit.dart';
 
 class VacancyHeroBlock extends StatelessWidget {
   final String vacancyName;
-  final String textChips1;
-  final String textChips2;
-  final String textChips3;
+  final String textChipsSalary;
+  final String textChipsEmploymentType;
+  final String textChipsPlace;
 
   const VacancyHeroBlock({
     super.key,
     required this.vacancyName,
-    required this.textChips1,
-    required this.textChips2,
-    required this.textChips3,
+    required this.textChipsSalary,
+    required this.textChipsEmploymentType,
+    required this.textChipsPlace,
   });
 
   @override
@@ -49,18 +49,18 @@ class VacancyHeroBlock extends StatelessWidget {
             runSpacing: 10.w,
             children: [
               ChipsWidget(
-                text: textChips1,
+                text: textChipsSalary,
                 backgroundColor: theme.palette.block.withAlpha(0x88),
                 textColor: theme.palette.text,
               ),
               ChipsWidget(
-                text: textChips2,
+                text: textChipsEmploymentType,
                 backgroundColor: theme.palette.blue,
                 textColor: theme.palette.onBlue,
               ),
               ChipsWidget(
-                text: textChips3,
-                backgroundColor: theme.palette.green,
+                text: textChipsPlace,
+                backgroundColor: theme.palette.green2,
                 textColor: theme.palette.onBlue,
               ),
             ],
