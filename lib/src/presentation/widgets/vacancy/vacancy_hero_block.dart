@@ -65,14 +65,14 @@ class VacancyHeroBlock extends StatelessWidget {
             ],
           ),
           SizedBox(height: 20.h),
-          SizedBox(
-            width: double.infinity,
+          Align(
+            alignment: Alignment.center,
             child: CustomButton.filled(
               onPressed: () {},
               text: 'Откликнуться',
               theme: theme,
-              height: 48,
-              width: 336,
+              height: 48.h,
+              width: 336.w,
             ),
           ),
         ],
