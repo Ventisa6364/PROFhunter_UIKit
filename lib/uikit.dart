@@ -18,3 +18,4 @@ export 'src/presentation/widgets/vacancy/chips_widget.dart';
 export 'src/presentation/widgets/vacancy/info_card_widget.dart';
 export 'src/presentation/widgets/vacancy/bullet_list_widget.dart';
 export 'src/presentation/widgets/vacancy/vacancy_hero_block.dart';
+export 'src/presentation/widgets/vacancy/conditions_widget.dart';
