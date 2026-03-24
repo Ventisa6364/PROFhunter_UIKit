@@ -97,7 +97,7 @@ class VacancyWidget extends StatelessWidget {
 class _VacancyRow extends StatelessWidget {
   final String label;
 
-  const _VacancyRow({super.key, required this.label});
+  const _VacancyRow({required this.label});
 
   @override
   Widget build(BuildContext context) {
@@ -105,7 +105,7 @@ class _VacancyRow extends StatelessWidget {
     return Row(
       spacing: 12.w,
       children: [
-        Icon(Icons.check_circle_rounded, color: theme.palette.icon),
+        Icon(Icons.circle_rounded, color: theme.palette.icon, size: 12.r,),
         Expanded(
           child: Text(
             label,
