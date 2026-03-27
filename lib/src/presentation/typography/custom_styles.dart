@@ -15,6 +15,15 @@ class CustomStyles {
         fontSize: 32.sp,
       );
 
+  static TextStyle get nunitoBold28 =>
+      TextStyle(
+        fontFamily: _nunitoFamily,
+        package: _package,
+        fontWeight: .w700,
+        fontSize: 28.sp,
+      );
+
+
   static TextStyle get nunitoMedium24 =>
       TextStyle(
         fontFamily: _nunitoFamily,
