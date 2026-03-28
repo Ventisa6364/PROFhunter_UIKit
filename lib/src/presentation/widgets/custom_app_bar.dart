@@ -31,14 +31,23 @@ class CustomAppBarWidget extends StatelessWidget
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
+            Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: CustomStyles.nunitoBold28.copyWith(
+                color: theme.palette.text,
+              ),
+            ),
             if (subtitle != null) ...[
               const SizedBox(height: 4),
               Text(
                 subtitle!,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.bodySmall,
+                style: CustomStyles.nunitoMedium16.copyWith(
+                  color: theme.palette.text,
+                ),
               ),
             ],
           ],
