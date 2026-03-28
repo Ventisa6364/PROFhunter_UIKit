@@ -28,8 +28,7 @@ class CustomAppBarWidget extends StatelessWidget
       title: Padding(
         padding: .only(bottom: 12.h),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .end,
           children: [
             Text(
               title,
