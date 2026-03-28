@@ -3,10 +3,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:profhunteruikit/uikit.dart';
 
-class CustomAppBarWidget extends StatelessWidget {
-  final Widget title;
+class CustomAppBarWidget extends StatelessWidget
+    implements PreferredSizeWidget {
+  final String title;
+  final String? subtitle;
 
-  const CustomAppBarWidget({super.key, required this.title});
+  const CustomAppBarWidget({super.key, required this.title, this.subtitle});
 
   @override
   Widget build(BuildContext context) {
@@ -25,10 +27,28 @@ class CustomAppBarWidget extends StatelessWidget {
       ),
       title: Padding(
         padding: .only(bottom: 12.h),
-        child: title,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
+            if (subtitle != null) ...[
+              const SizedBox(height: 4),
+              Text(
+                subtitle!,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }
 
   void _getBack() => Get.back();
+
+  @override
+  Size get preferredSize => Size.fromHeight(subtitle != null ? 72.h : 56.h);
 }
