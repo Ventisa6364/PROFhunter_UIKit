@@ -25,31 +25,34 @@ class CustomAppBarWidget extends StatelessWidget
           size: 32.sp,
         ),
       ),
-      title: Padding(
-        padding: .only(bottom: 12.h),
-        child: Column(
-          crossAxisAlignment: .end,
-          children: [
-            Text(
-              title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: CustomStyles.nunitoBold28.copyWith(
-                color: theme.palette.text,
-              ),
-            ),
-            if (subtitle != null) ...[
-              const SizedBox(height: 4),
+      title: SizedBox(
+  width: double.infinity,
+        child: Padding(
+          padding: .only(bottom: 12.h),
+          child: Column(
+            crossAxisAlignment: .end,
+            children: [
               Text(
-                subtitle!,
+                title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: CustomStyles.nunitoMedium16.copyWith(
+                style: CustomStyles.nunitoBold28.copyWith(
                   color: theme.palette.text,
                 ),
               ),
+              if (subtitle != null) ...[
+                const SizedBox(height: 4),
+                Text(
+                  subtitle!,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: CustomStyles.nunitoMedium16.copyWith(
+                    color: theme.palette.text,
+                  ),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );
