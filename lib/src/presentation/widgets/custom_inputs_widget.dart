@@ -6,12 +6,14 @@ class CustomTextInput extends StatelessWidget {
   final TextEditingController _controller;
   final String textHint;
   final String? label;
+  final ValueChanged<String>? onChanged;
 
   const CustomTextInput({
     super.key,
     required TextEditingController controller,
     required this.textHint,
     this.label,
+    this.onChanged,
   }) : _controller = controller;
 
   @override
@@ -23,12 +25,12 @@ class CustomTextInput extends StatelessWidget {
         children: [
           if (label != null) ...[
             Text(
-            label!,
-            style: CustomStyles.nunitoMedium18.copyWith(
-              color: theme.palette.textSecondary,
+              label!,
+              style: CustomStyles.nunitoMedium18.copyWith(
+                color: theme.palette.textSecondary,
+              ),
+              textAlign: .start,
             ),
-            textAlign: .start,
-          ),
           ],
           Container(
             decoration: BoxDecoration(
@@ -37,6 +39,7 @@ class CustomTextInput extends StatelessWidget {
               border: Border.all(width: 1.r, color: theme.palette.border),
             ),
             child: TextField(
+              onChanged: onChanged,
               style: CustomStyles.nunitoMedium16.copyWith(
                 color: theme.palette.text,
               ),

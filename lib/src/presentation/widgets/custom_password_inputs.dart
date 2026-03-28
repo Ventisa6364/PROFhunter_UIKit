@@ -6,12 +6,14 @@ class CustomPasswordInput extends StatefulWidget {
   final TextEditingController _passwordController;
   final String textHint;
   final String? label;
+  final ValueChanged<String>? onChanged;
 
   const CustomPasswordInput({
     super.key,
     required TextEditingController controller,
     required this.textHint,
     this.label,
+    this.onChanged,
   }) : _passwordController = controller;
 
   @override
@@ -35,13 +37,13 @@ class _CustomPasswordInputState extends State<CustomPasswordInput> {
         crossAxisAlignment: .start,
         children: [
           if (widget.label != null) ...[
-      Text(
-      widget.label!,
-            style: CustomStyles.nunitoMedium18.copyWith(
-              color: theme.palette.textSecondary,
+            Text(
+              widget.label!,
+              style: CustomStyles.nunitoMedium18.copyWith(
+                color: theme.palette.textSecondary,
+              ),
+              textAlign: .start,
             ),
-            textAlign: .start,
-          ),
           ],
           Container(
             decoration: BoxDecoration(
@@ -50,6 +52,7 @@ class _CustomPasswordInputState extends State<CustomPasswordInput> {
               border: Border.all(width: 1.r, color: theme.palette.border),
             ),
             child: TextField(
+              onChanged: widget.onChanged,
               obscureText: _isObscured,
               obscuringCharacter: '*',
               style: CustomStyles.nunitoMedium16.copyWith(
