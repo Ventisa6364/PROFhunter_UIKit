@@ -5,13 +5,13 @@ import 'package:profhunteruikit/uikit.dart';
 class CustomPasswordInput extends StatefulWidget {
   final TextEditingController _passwordController;
   final String textHint;
-  final String label;
+  final String? label;
 
   const CustomPasswordInput({
     super.key,
     required TextEditingController controller,
     required this.textHint,
-    required this.label,
+    this.label,
   }) : _passwordController = controller;
 
   @override
@@ -34,13 +34,15 @@ class _CustomPasswordInputState extends State<CustomPasswordInput> {
       child: Column(
         crossAxisAlignment: .start,
         children: [
-          Text(
-            widget.label,
+          if (widget.label != null) ...[
+      Text(
+      widget.label!,
             style: CustomStyles.nunitoMedium18.copyWith(
               color: theme.palette.textSecondary,
             ),
             textAlign: .start,
           ),
+          ],
           Container(
             decoration: BoxDecoration(
               color: theme.palette.block,

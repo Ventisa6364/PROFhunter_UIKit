@@ -5,13 +5,13 @@ import 'package:profhunteruikit/uikit.dart';
 class CustomTextInput extends StatelessWidget {
   final TextEditingController _controller;
   final String textHint;
-  final String label;
+  final String? label;
 
   const CustomTextInput({
     super.key,
     required TextEditingController controller,
     required this.textHint,
-    required this.label,
+    this.label,
   }) : _controller = controller;
 
   @override
@@ -21,13 +21,15 @@ class CustomTextInput extends StatelessWidget {
       child: Column(
         crossAxisAlignment: .start,
         children: [
-          Text(
-            label,
+          if (label != null) ...[
+            Text(
+            label!,
             style: CustomStyles.nunitoMedium18.copyWith(
               color: theme.palette.textSecondary,
             ),
             textAlign: .start,
           ),
+          ],
           Container(
             decoration: BoxDecoration(
               color: theme.palette.block,
