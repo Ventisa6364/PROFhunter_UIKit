@@ -7,14 +7,23 @@ class CustomTextInput extends StatelessWidget {
   final String textHint;
   final String? label;
   final ValueChanged<String>? onChanged;
+  final TextInputType keyboardType;
 
-  const CustomTextInput({
+  const CustomTextInput.text({
     super.key,
     required TextEditingController controller,
     required this.textHint,
     this.label,
-    this.onChanged,
-  }) : _controller = controller;
+    this.onChanged
+  }) : _controller = controller, keyboardType = TextInputType.text;
+
+  const CustomTextInput.email({
+    super.key,
+    required TextEditingController controller,
+    required this.textHint,
+    this.label,
+    this.onChanged
+  }) : _controller = controller, keyboardType = TextInputType.emailAddress;
 
   @override
   Widget build(BuildContext context) {
@@ -38,12 +47,25 @@ class CustomTextInput extends StatelessWidget {
               borderRadius: BorderRadius.circular(10.r),
               border: Border.all(width: 1.r, color: theme.palette.border),
             ),
-            child: TextField(
+            child: TextFormField(
+              keyboardType: keyboardType,
               onChanged: onChanged,
               style: CustomStyles.nunitoMedium16.copyWith(
                 color: theme.palette.text,
               ),
               controller: _controller,
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return 'Введите email';
+                }
+
+                if (!RegExp(r'^[^@]+@[^@]+\.[^@]+$').hasMatch(value)) {
+                  return 'Неверный формат email';
+                }
+
+                return null;
+              },
+              autovalidateMode: .onUserInteraction,
               decoration: InputDecoration(
                 contentPadding: .symmetric(horizontal: 12.w, vertical: 16.h),
                 filled: true,
@@ -52,6 +74,9 @@ class CustomTextInput extends StatelessWidget {
                 hintText: textHint,
                 hintStyle: CustomStyles.nunitoRegular12.copyWith(
                   color: theme.palette.textSecondary,
+                ),
+                errorStyle: CustomStyles.nunitoMedium16.copyWith(
+                  color: theme.palette.error,
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderSide: BorderSide(
