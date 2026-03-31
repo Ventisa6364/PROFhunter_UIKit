@@ -14,6 +14,7 @@ class CustomAppBarWidget extends StatelessWidget
   Widget build(BuildContext context) {
     var theme = CustomTheme.of(context);
     return AppBar(
+      scrolledUnderElevation: 0,
       backgroundColor: theme.palette.block,
       toolbarHeight: 72.h,
       titleSpacing: 24.w,
