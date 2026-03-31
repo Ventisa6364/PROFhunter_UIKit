@@ -2,28 +2,57 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:profhunteruikit/uikit.dart';
 
+enum _InputType { text, email }
+
 class CustomTextInput extends StatelessWidget {
   final TextEditingController _controller;
   final String textHint;
   final String? label;
   final ValueChanged<String>? onChanged;
   final TextInputType keyboardType;
+  final _InputType _type;
 
   const CustomTextInput.text({
     super.key,
     required TextEditingController controller,
     required this.textHint,
     this.label,
-    this.onChanged
-  }) : _controller = controller, keyboardType = TextInputType.text;
+    this.onChanged,
+  }) : _controller = controller,
+       keyboardType = TextInputType.text,
+       _type = _InputType.text;
 
   const CustomTextInput.email({
     super.key,
     required TextEditingController controller,
     required this.textHint,
     this.label,
-    this.onChanged
-  }) : _controller = controller, keyboardType = TextInputType.emailAddress;
+    this.onChanged,
+  }) : _controller = controller,
+       keyboardType = TextInputType.emailAddress,
+       _type = _InputType.email;
+
+  String? _validate(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Поле не должно быть пустым';
+    }
+
+    switch (_type) {
+      case _InputType.email:
+        if (!RegExp(r'^[^@]+@[^@]+\.[^@]+$').hasMatch(value)) {
+          return 'Неверный формат email';
+        }
+        break;
+
+      case _InputType.text:
+        if (value.length < 2) {
+          return 'Минимум 2 символа';
+        }
+        break;
+    }
+
+    return null;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,17 +83,7 @@ class CustomTextInput extends StatelessWidget {
                 color: theme.palette.text,
               ),
               controller: _controller,
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return 'Введите email';
-                }
-
-                if (!RegExp(r'^[^@]+@[^@]+\.[^@]+$').hasMatch(value)) {
-                  return 'Неверный формат email';
-                }
-
-                return null;
-              },
+              validator: _validate,
               autovalidateMode: .onUserInteraction,
               decoration: InputDecoration(
                 contentPadding: .symmetric(horizontal: 12.w, vertical: 16.h),
