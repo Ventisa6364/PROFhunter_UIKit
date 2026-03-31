@@ -4,13 +4,13 @@ import 'package:profhunteruikit/uikit.dart';
 
 enum _InputType { text, email }
 
-class CustomTextInput extends StatelessWidget {
+class CustomTextInput extends StatefulWidget {
   final TextEditingController _controller;
   final String textHint;
   final String? label;
   final ValueChanged<String>? onChanged;
   final TextInputType keyboardType;
-  final _InputType _type;
+  final _InputType type;
 
   const CustomTextInput.text({
     super.key,
@@ -20,7 +20,7 @@ class CustomTextInput extends StatelessWidget {
     this.onChanged,
   }) : _controller = controller,
        keyboardType = TextInputType.text,
-       _type = _InputType.text;
+       type = _InputType.text;
 
   const CustomTextInput.email({
     super.key,
@@ -30,28 +30,41 @@ class CustomTextInput extends StatelessWidget {
     this.onChanged,
   }) : _controller = controller,
        keyboardType = TextInputType.emailAddress,
-       _type = _InputType.email;
+       type = _InputType.email;
 
-  String? _validate(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Поле не должно быть пустым';
+  @override
+  State<CustomTextInput> createState() => _CustomTextInputState();
+}
+
+class _CustomTextInputState extends State<CustomTextInput> {
+  String? errorText;
+
+  void _validate(String? value) {
+    String? nextError;
+
+    if (value == null || value.trim().isEmpty) {
+      nextError = 'Поле не должно быть пустым';
+    } else {
+      switch (widget.type) {
+        case _InputType.email:
+          if (!RegExp(r'^[^@]+@[^@]+\.[^@]+$').hasMatch(value)) {
+            nextError = 'Неверный формат email';
+          }
+          break;
+
+        case _InputType.text:
+          if (value.length < 2) {
+            nextError = 'Минимум 2 символа';
+          }
+          break;
+      }
     }
 
-    switch (_type) {
-      case _InputType.email:
-        if (!RegExp(r'^[^@]+@[^@]+\.[^@]+$').hasMatch(value)) {
-          return 'Неверный формат email';
-        }
-        break;
-
-      case _InputType.text:
-        if (value.length < 2) {
-          return 'Минимум 2 символа';
-        }
-        break;
+    if (errorText != nextError) {
+      setState(() {
+        errorText = nextError;
+      });
     }
-
-    return null;
   }
 
   @override
@@ -61,9 +74,9 @@ class CustomTextInput extends StatelessWidget {
       child: Column(
         crossAxisAlignment: .start,
         children: [
-          if (label != null) ...[
+          if (widget.label != null) ...[
             Text(
-              label!,
+              widget.label!,
               style: CustomStyles.nunitoMedium18.copyWith(
                 color: theme.palette.textSecondary,
               ),
@@ -73,24 +86,26 @@ class CustomTextInput extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               color: theme.palette.block,
-              borderRadius: BorderRadius.circular(10.r),
-              border: Border.all(width: 1.r, color: theme.palette.border),
+              borderRadius: .circular(10.r),
+              border: .all(width: 1.r, color: theme.palette.border),
             ),
             child: TextFormField(
-              keyboardType: keyboardType,
-              onChanged: onChanged,
+              keyboardType: widget.keyboardType,
+              onChanged: (value) {
+                _validate(value);
+                widget.onChanged?.call(value);
+              },
               style: CustomStyles.nunitoMedium16.copyWith(
                 color: theme.palette.text,
               ),
-              controller: _controller,
-              validator: _validate,
+              controller: widget._controller,
               autovalidateMode: .onUserInteraction,
               decoration: InputDecoration(
                 contentPadding: .symmetric(horizontal: 12.w, vertical: 16.h),
                 filled: true,
                 isDense: true,
                 fillColor: theme.palette.block,
-                hintText: textHint,
+                hintText: widget.textHint,
                 hintStyle: CustomStyles.nunitoRegular12.copyWith(
                   color: theme.palette.textSecondary,
                 ),
@@ -114,6 +129,21 @@ class CustomTextInput extends StatelessWidget {
               ),
             ),
           ),
+          if (errorText != null) ...[
+            SizedBox(height: 4.h),
+            Row(
+              spacing: 6.w,
+              children: [
+                Icon(Icons.error_outline, color: theme.palette.error, size: 16.r),
+                Text(
+                  errorText!,
+                  style: CustomStyles.nunitoMedium14.copyWith(
+                    color: theme.palette.error,
+                  ),
+                ),
+              ],
+            ),
+          ],
         ],
       ),
     );

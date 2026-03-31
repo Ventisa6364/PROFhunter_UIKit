@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:profhunteruikit/uikit.dart';
 
 class CustomPasswordInput extends StatefulWidget {
@@ -7,6 +8,7 @@ class CustomPasswordInput extends StatefulWidget {
   final String textHint;
   final String? label;
   final ValueChanged<String>? onChanged;
+  final TextEditingController? confirmController;
 
   const CustomPasswordInput({
     super.key,
@@ -14,6 +16,7 @@ class CustomPasswordInput extends StatefulWidget {
     required this.textHint,
     this.label,
     this.onChanged,
+    this.confirmController,
   }) : _passwordController = controller;
 
   @override
@@ -22,10 +25,30 @@ class CustomPasswordInput extends StatefulWidget {
 
 class _CustomPasswordInputState extends State<CustomPasswordInput> {
   var _isObscured = true;
+  String? errorText;
 
   void _switchObscure() {
     setState(() {
       _isObscured = !_isObscured;
+    });
+  }
+
+  void _validatePassword(String value) {
+    setState(() {
+      if (value.isEmpty) {
+        errorText = 'Пожалуйста, введите пароль';
+      } else if (value.length < 8) {
+        errorText = 'Минимум 8 символов';
+      } else if (!RegExp(r'\d').hasMatch(value)) {
+        errorText = 'Должна быть хотя бы одна цифра';
+      } else if (!RegExp(r'[a-zA-Z]').hasMatch(value)) {
+        errorText = 'Должна быть хотя бы одна буква';
+      } else if (widget.confirmController != null &&
+          value != widget.confirmController!.text) {
+        errorText = 'Пароли должны быть одинаковы';
+      } else {
+        errorText = null;
+      }
     });
   }
 
@@ -52,28 +75,16 @@ class _CustomPasswordInputState extends State<CustomPasswordInput> {
               border: Border.all(width: 1.r, color: theme.palette.border),
             ),
             child: TextFormField(
-              onChanged: widget.onChanged,
+              onChanged: (value) {
+                _validatePassword(value);
+                widget.onChanged?.call(value);
+              },
               obscureText: _isObscured,
               obscuringCharacter: '*',
               style: CustomStyles.nunitoMedium16.copyWith(
                 color: theme.palette.text,
               ),
               controller: widget._passwordController,
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return 'Пожалуйста, введите пароль';
-                }
-                if (value.length < 8) {
-                  return 'Минимум 8 символов';
-                }
-                if (!RegExp(r'\d').hasMatch(value)) {
-                  return 'Должна быть хотя бы одна цифра';
-                }
-                if (!RegExp(r'[a-zA-Z]').hasMatch(value)) {
-                  return 'Должна быть хотя бы одна буква';
-                }
-                return null;
-              },
               autovalidateMode: .onUserInteraction,
               decoration: InputDecoration(
                 contentPadding: .symmetric(horizontal: 12.w, vertical: 16.h),
@@ -83,9 +94,6 @@ class _CustomPasswordInputState extends State<CustomPasswordInput> {
                 hintText: widget.textHint,
                 hintStyle: CustomStyles.nunitoRegular12.copyWith(
                   color: theme.palette.textSecondary,
-                ),
-                errorStyle: CustomStyles.nunitoMedium16.copyWith(
-                  color: theme.palette.error,
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderSide: BorderSide(
@@ -104,12 +112,28 @@ class _CustomPasswordInputState extends State<CustomPasswordInput> {
                 suffixIcon: IconButton(
                   icon: Icon(
                     _isObscured ? Icons.visibility_off : Icons.visibility,
+                    color: theme.palette.icon,
                   ),
                   onPressed: _switchObscure,
                 ),
               ),
             ),
           ),
+          if (errorText != null) ...[
+            SizedBox(height: 4.h),
+            Row(
+              children: [
+                Icon(Icons.error_outline, color: theme.palette.error, size: 16),
+                SizedBox(width: 6),
+                Text(
+                  errorText!,
+                  style: CustomStyles.nunitoMedium14.copyWith(
+                    color: theme.palette.error,
+                  ),
+                ),
+              ],
+            ),
+          ]
         ],
       ),
     );
