@@ -33,28 +33,44 @@ class CustomPasswordInputState extends State<CustomPasswordInput> {
     });
   }
 
+  String? _getError(String value) {
+    if (value.isEmpty) {
+      return 'Пожалуйста, введите пароль';
+    }
+    if (value.length < 8) {
+      return 'Минимум 8 символов';
+    }
+    if (!RegExp(r'\d').hasMatch(value)) {
+      return 'Должна быть хотя бы одна цифра';
+    }
+    if (!RegExp(r'[a-zA-Z]').hasMatch(value)) {
+      return 'Должна быть хотя бы одна буква';
+    }
+    if (widget.confirmController != null &&
+        value != widget.confirmController!.text) {
+      return 'Пароли должны быть одинаковы';
+    }
+    return null;
+  }
+
   void _validatePassword(String value) {
-    setState(() {
-      if (value.isEmpty) {
-        errorText = 'Пожалуйста, введите пароль';
-      } else if (value.length < 8) {
-        errorText = 'Минимум 8 символов';
-      } else if (!RegExp(r'\d').hasMatch(value)) {
-        errorText = 'Должна быть хотя бы одна цифра';
-      } else if (!RegExp(r'[a-zA-Z]').hasMatch(value)) {
-        errorText = 'Должна быть хотя бы одна буква';
-      } else if (widget.confirmController != null &&
-          value != widget.confirmController!.text) {
-        errorText = 'Пароли должны быть одинаковы';
-      } else {
-        errorText = null;
-      }
-    });
+    final nextError = _getError(value);
+
+    if (errorText != nextError) {
+      setState(() {
+        errorText = nextError;
+      });
+    }
   }
 
   bool validate() {
-    _validatePassword(widget._passwordController.text);
-    return errorText == null;
+    final nextError = _getError(widget._passwordController.text);
+
+    setState(() {
+      errorText = nextError;
+    });
+
+    return nextError == null;
   }
 
   @override
@@ -90,7 +106,6 @@ class CustomPasswordInputState extends State<CustomPasswordInput> {
                 color: theme.palette.text,
               ),
               controller: widget._passwordController,
-              autovalidateMode: .onUserInteraction,
               decoration: InputDecoration(
                 contentPadding: .symmetric(horizontal: 12.w, vertical: 16.h),
                 filled: true,
