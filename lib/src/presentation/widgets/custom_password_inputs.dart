@@ -20,10 +20,10 @@ class CustomPasswordInput extends StatefulWidget {
   }) : _passwordController = controller;
 
   @override
-  State<CustomPasswordInput> createState() => _CustomPasswordInputState();
+  State<CustomPasswordInput> createState() => CustomPasswordInputState();
 }
 
-class _CustomPasswordInputState extends State<CustomPasswordInput> {
+class CustomPasswordInputState extends State<CustomPasswordInput> {
   var _isObscured = true;
   String? errorText;
 
@@ -50,6 +50,11 @@ class _CustomPasswordInputState extends State<CustomPasswordInput> {
         errorText = null;
       }
     });
+  }
+
+  bool validate() {
+    _validatePassword(widget._passwordController.text);
+    return errorText == null;
   }
 
   @override

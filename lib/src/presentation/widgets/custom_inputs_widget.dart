@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:profhunteruikit/uikit.dart';
 
-enum _InputType { text, email }
+enum InputType { text, email }
 
 class CustomTextInput extends StatefulWidget {
   final TextEditingController _controller;
@@ -10,7 +10,7 @@ class CustomTextInput extends StatefulWidget {
   final String? label;
   final ValueChanged<String>? onChanged;
   final TextInputType keyboardType;
-  final _InputType type;
+  final InputType type;
 
   const CustomTextInput.text({
     super.key,
@@ -20,7 +20,7 @@ class CustomTextInput extends StatefulWidget {
     this.onChanged,
   }) : _controller = controller,
        keyboardType = TextInputType.text,
-       type = _InputType.text;
+       type = InputType.text;
 
   const CustomTextInput.email({
     super.key,
@@ -30,13 +30,13 @@ class CustomTextInput extends StatefulWidget {
     this.onChanged,
   }) : _controller = controller,
        keyboardType = TextInputType.emailAddress,
-       type = _InputType.email;
+       type = InputType.email;
 
   @override
-  State<CustomTextInput> createState() => _CustomTextInputState();
+  State<CustomTextInput> createState() => CustomTextInputState();
 }
 
-class _CustomTextInputState extends State<CustomTextInput> {
+class CustomTextInputState extends State<CustomTextInput> {
   String? errorText;
 
   void _validate(String? value) {
@@ -46,13 +46,13 @@ class _CustomTextInputState extends State<CustomTextInput> {
       nextError = 'Поле не должно быть пустым';
     } else {
       switch (widget.type) {
-        case _InputType.email:
+        case InputType.email:
           if (!RegExp(r'^[^@]+@[^@]+\.[^@]+$').hasMatch(value)) {
             nextError = 'Неверный формат email';
           }
           break;
 
-        case _InputType.text:
+        case InputType.text:
           if (value.length < 2) {
             nextError = 'Минимум 2 символа';
           }
@@ -65,6 +65,11 @@ class _CustomTextInputState extends State<CustomTextInput> {
         errorText = nextError;
       });
     }
+  }
+
+  bool validate() {
+    _validate(widget._controller.text);
+    return errorText == null;
   }
 
   @override
