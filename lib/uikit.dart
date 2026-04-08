@@ -13,6 +13,7 @@ export 'src/presentation/widgets/custom_inputs_widget.dart';
 export 'src/presentation/widgets/custom_password_inputs.dart';
 export 'src/presentation/widgets/custom_selector_widget.dart';
 export 'src/presentation/widgets/custom_app_bar.dart';
+export 'src/presentation/widgets/profile_ui.dart';
 
 //
 export 'src/presentation/widgets/vacancy/chips_widget.dart';
