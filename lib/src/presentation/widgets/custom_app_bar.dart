@@ -28,11 +28,11 @@ class CustomAppBarWidget extends StatelessWidget
           child: SizedBox(
             height: preferredSize.height,
             child: Stack(
-              alignment: .topCenter,
+              alignment: .center,
               children: [
                 Positioned(
-                  left: 16.w,
-                  top: 20.h,
+                  left: 12.w ,
+                  top: (subtitle != null) ? 24.h : 12.h,
                   child: GestureDetector(
                     onTap: onPressed,
                     child: Icon(iconBtn, color: theme.palette.icon, size: 32.sp),
