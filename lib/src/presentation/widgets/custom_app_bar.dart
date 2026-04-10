@@ -7,8 +7,16 @@ class CustomAppBarWidget extends StatelessWidget
     implements PreferredSizeWidget {
   final String title;
   final String? subtitle;
+  final Icon iconBtn;
+  final Function() onPressed;
 
-  const CustomAppBarWidget({super.key, required this.title, this.subtitle});
+  const CustomAppBarWidget({
+    super.key,
+    required this.title,
+    this.subtitle,
+    required this.iconBtn,
+    required this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -19,15 +27,12 @@ class CustomAppBarWidget extends StatelessWidget
       toolbarHeight: 72.h,
       titleSpacing: 24.w,
       leading: GestureDetector(
-        onTap: _getBack,
-        child: Icon(
-          Icons.arrow_back_rounded,
-          color: theme.palette.icon,
-          size: 32.sp,
-        ),
+        onTap: onPressed,
+        child:
+            iconBtn,
       ),
       title: SizedBox(
-  width: double.infinity,
+        width: double.infinity,
         child: Padding(
           padding: .only(bottom: 12.h),
           child: Column(
@@ -42,7 +47,7 @@ class CustomAppBarWidget extends StatelessWidget
                 ),
               ),
               if (subtitle != null) ...[
-                const SizedBox(height: 4),
+                SizedBox(height: 4.h),
                 Text(
                   subtitle!,
                   maxLines: 1,
