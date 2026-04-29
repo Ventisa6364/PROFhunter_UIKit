@@ -31,7 +31,6 @@ Future<void> showErrorDialog(BuildContext context, String error) {
                 width: 145.w,
                 theme: theme,
                 onPressed: () {
-                  Get.back();
                   _showErrorDetailsDialog(context, error, theme);
                 },
               ),
