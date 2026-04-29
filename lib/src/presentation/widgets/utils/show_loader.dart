@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
 import 'package:profhunteruikit/uikit.dart';
 
-Future<void> showBottomLoader(BuildContext context) async {
+Future<void> showBottomLoader2(BuildContext context) async {
   final theme = CustomTheme.of(context);
 
   return showDialog(
@@ -49,4 +48,6 @@ Future<void> showBottomLoader(BuildContext context) async {
   );
 }
 
-void hideLoader() => Get.back();
+void hideLoader2(BuildContext context) {
+  Navigator.of(context, rootNavigator: true).pop();
+}
