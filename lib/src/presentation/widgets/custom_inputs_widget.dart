@@ -33,7 +33,7 @@ class CustomTextInput extends StatefulWidget {
   }) : _controller = controller,
         keyboardType = TextInputType.text,
         type = InputType.text,
-        maxLines = 1;
+        maxLines = null;
 
   const CustomTextInput.email({
     super.key,
