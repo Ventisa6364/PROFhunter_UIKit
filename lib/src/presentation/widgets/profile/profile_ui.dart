@@ -42,7 +42,8 @@ class ProfileRow extends StatelessWidget {
   final String title;
   final String value;
 
-  const ProfileRow({super.key,
+  const ProfileRow({
+    super.key,
     required this.icon,
     required this.title,
     required this.value,
@@ -61,7 +62,12 @@ class ProfileRow extends StatelessWidget {
           child: Column(
             crossAxisAlignment: .start,
             children: [
-              Text(title, style: CustomStyles.nunitoMedium14.copyWith( color: theme.palette.textSecondary)),
+              Text(
+                title,
+                style: CustomStyles.nunitoMedium14.copyWith(
+                  color: theme.palette.textSecondary,
+                ),
+              ),
               SizedBox(height: 4.h),
               Text(
                 value,
@@ -94,10 +100,55 @@ class SkillChip extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: CustomStyles.nunitoMedium14.copyWith(
-          color: theme.palette.blue,
-        ),
+        style: CustomStyles.nunitoMedium14.copyWith(color: theme.palette.blue),
       ),
+    );
+  }
+}
+
+class EditProfileRow extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String value;
+  final TextEditingController controller = .new();
+
+  EditProfileRow({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.value,
+  });
+
+
+
+  @override
+  Widget build(BuildContext context) {
+    controller.text = value;
+
+    var theme = CustomTheme.of(context);
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, color: theme.palette.icon, size: 22.r),
+        SizedBox(width: 12.w),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: .start,
+            children: [
+              Text(
+                title,
+                style: CustomStyles.nunitoMedium14.copyWith(
+                  color: theme.palette.textSecondary,
+                ),
+              ),
+              SizedBox(height: 4.h),
+              CustomTextInput.text(controller: controller, textHint: title,
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

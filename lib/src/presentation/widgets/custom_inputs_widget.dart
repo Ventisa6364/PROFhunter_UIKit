@@ -11,6 +11,7 @@ class CustomTextInput extends StatefulWidget {
   final ValueChanged<String>? onChanged;
   final TextInputType keyboardType;
   final InputType type;
+  final int? maxLines;
 
   const CustomTextInput.text({
     super.key,
@@ -20,7 +21,19 @@ class CustomTextInput extends StatefulWidget {
     this.onChanged,
   }) : _controller = controller,
        keyboardType = TextInputType.text,
-       type = InputType.text;
+       type = InputType.text,
+       maxLines = 1;
+
+  const CustomTextInput.multilineText({
+    super.key,
+    required TextEditingController controller,
+    required this.textHint,
+    this.label,
+    this.onChanged,
+  }) : _controller = controller,
+        keyboardType = TextInputType.text,
+        type = InputType.text,
+        maxLines = 1;
 
   const CustomTextInput.email({
     super.key,
@@ -30,7 +43,8 @@ class CustomTextInput extends StatefulWidget {
     this.onChanged,
   }) : _controller = controller,
        keyboardType = TextInputType.emailAddress,
-       type = InputType.email;
+       type = InputType.email,
+       maxLines = 1;
 
   @override
   State<CustomTextInput> createState() => CustomTextInputState();
@@ -95,6 +109,8 @@ class CustomTextInputState extends State<CustomTextInput> {
               border: .all(width: 1.r, color: theme.palette.border),
             ),
             child: TextFormField(
+              minLines: 1,
+              maxLines: widget.maxLines,
               keyboardType: widget.keyboardType,
               onChanged: (value) {
                 _validate(value);
@@ -139,7 +155,11 @@ class CustomTextInputState extends State<CustomTextInput> {
             Row(
               spacing: 6.w,
               children: [
-                Icon(Icons.error_outline, color: theme.palette.error, size: 16.r),
+                Icon(
+                  Icons.error_outline,
+                  color: theme.palette.error,
+                  size: 16.r,
+                ),
                 Text(
                   errorText!,
                   style: CustomStyles.nunitoMedium14.copyWith(
