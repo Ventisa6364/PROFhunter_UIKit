@@ -5,10 +5,24 @@ import 'package:profhunteruikit/uikit.dart';
 import 'package:get/get.dart';
 
 class VacancyWidget extends StatelessWidget {
-  final Vacancy vacancy;
+  final String name;
+  final String salary;
+  final String employmentType;
+  final String conditions;
+  final String duties;
+  final String requirements;
   final Widget page;
 
-  const VacancyWidget({super.key, required this.vacancy, required this.page});
+  const VacancyWidget({
+    super.key,
+    required this.page,
+    required this.name,
+    required this.salary,
+    required this.employmentType,
+    required this.conditions,
+    required this.duties,
+    required this.requirements,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +58,7 @@ class VacancyWidget extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    vacancy.name,
+                    name,
                     style: CustomStyles.nunitoBold32.copyWith(
                       color: theme.palette.text,
                     ),
@@ -60,7 +74,7 @@ class VacancyWidget extends StatelessWidget {
               spacing: 4.w,
               children: [
                 Text(
-                  vacancy.salary,
+                  salary,
                   style: CustomStyles.nunitoMedium22.copyWith(
                     color: theme.palette.text,
                   ),
@@ -73,7 +87,7 @@ class VacancyWidget extends StatelessWidget {
                 ),
                 Expanded(
                   child: Text(
-                    vacancy.employmentType,
+                    employmentType,
                     overflow: TextOverflow.ellipsis,
                     style: CustomStyles.nunitoMedium22.copyWith(
                       color: theme.palette.text,
@@ -83,9 +97,9 @@ class VacancyWidget extends StatelessWidget {
               ],
             ),
             SizedBox(height: 4.h),
-            _VacancyRow(label: vacancy.conditions[0]),
-            _VacancyRow(label: vacancy.duties[0]),
-            _VacancyRow(label: vacancy.requirements[0]),
+            _VacancyRow(label: conditions),
+            _VacancyRow(label: duties),
+            _VacancyRow(label: requirements),
           ],
         ),
       ),
@@ -106,7 +120,7 @@ class _VacancyRow extends StatelessWidget {
     return Row(
       spacing: 12.w,
       children: [
-        Icon(Icons.circle_rounded, color: theme.palette.icon, size: 12.r,),
+        Icon(Icons.circle_rounded, color: theme.palette.icon, size: 12.r),
         Expanded(
           child: Text(
             label,
