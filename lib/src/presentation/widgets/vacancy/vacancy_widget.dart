@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:profhunteruikit/src/domain/entities/vacancy.dart';
 import 'package:profhunteruikit/uikit.dart';
 import 'package:get/get.dart';
 
 class VacancyWidget extends StatelessWidget {
-  final VacancyModel vacancy;
+  final Vacancy vacancy;
   final Widget page;
 
   const VacancyWidget({super.key, required this.vacancy, required this.page});
