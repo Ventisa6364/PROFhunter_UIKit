@@ -76,6 +76,8 @@ class EditSkillsCard extends StatefulWidget {
 }
 
 class _EditSkillsCardState extends State<EditSkillsCard> {
+  int? editingIndex;
+
   @override
   Widget build(BuildContext context) {
     var theme = CustomTheme.of(context);
@@ -91,11 +93,25 @@ class _EditSkillsCardState extends State<EditSkillsCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Мои навыки',
-            style: CustomStyles.nunitoMedium22.copyWith(
-              color: theme.palette.text,
-            ),
+          Row(
+            mainAxisAlignment: .spaceBetween,
+            children: [
+              Text(
+                'Мои навыки',
+                style: CustomStyles.nunitoMedium22.copyWith(
+                  color: theme.palette.text,
+                ),
+              ),
+              GestureDetector(
+                child: Icon(Icons.add),
+                onTap: () {
+                  setState(() {
+                    widget.skills.add('');
+                    editingIndex = widget.skills.length - 1;
+                  });
+                },
+              ),
+            ],
           ),
           SizedBox(height: 16.h),
           Wrap(
@@ -107,15 +123,137 @@ class _EditSkillsCardState extends State<EditSkillsCard> {
                   backgroundColor: theme.palette.blue.withAlpha(0x1f),
                   textColor: theme.palette.blue,
                   text: widget.skills[i],
+                  isEditing: editingIndex == i,
+                  onChanged: (value) {
+                    widget.skills[i] = value;
+                  },
+                  onSubmitted: () {
+                    setState(() {
+                      if (widget.skills[i].trim().isEmpty) {
+                        widget.skills.removeAt(i);
+                      }
+                      editingIndex = null;
+                    });
+                  },
                   onTap: () {
                     setState(() {
                       widget.skills.removeAt(i);
+
+                      if (editingIndex == i) {
+                        editingIndex = null;
+                      } else if (editingIndex != null && editingIndex! > i) {
+                        editingIndex = editingIndex! - 1;
+                      }
                     });
                   },
                 ),
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+class EditSkillChip extends StatefulWidget {
+  final Color backgroundColor;
+  final Color textColor;
+  final String text;
+  final Function() onTap;
+  final ValueChanged<String>? onChanged;
+  final bool isEditing;
+  final VoidCallback? onSubmitted;
+
+  const EditSkillChip({
+    super.key,
+    required this.backgroundColor,
+    required this.textColor,
+    required this.text,
+    required this.onTap,
+    this.onChanged,
+    this.isEditing = false,
+    this.onSubmitted,
+  });
+
+  @override
+  State<EditSkillChip> createState() => _EditSkillChipState();
+}
+
+class _EditSkillChipState extends State<EditSkillChip> {
+  late final TextEditingController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = TextEditingController(text: widget.text);
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    var theme = CustomTheme.of(context);
+
+    return Container(
+      decoration: BoxDecoration(
+        color: widget.backgroundColor,
+        borderRadius: BorderRadius.circular(10.r),
+        border: Border.all(width: 1.r, color: theme.palette.border),
+      ),
+      child: Padding(
+        padding: .fromLTRB(8.w, 8.h, 6.w, 8.h),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: 90.w),
+          child: Row(
+            mainAxisSize: .min,
+            children: [
+              widget.isEditing
+                  ? SizedBox(
+                width: 70.w,
+                child: TextField(
+                  controller: controller,
+                  autofocus: true,
+                  style: CustomStyles.nunitoRegular12.copyWith(
+                    color: widget.textColor,
+                  ),
+                  decoration: const InputDecoration(
+                    border: InputBorder.none,
+                    isDense: true,
+                    contentPadding: EdgeInsets.zero,
+                    hintText: 'Навык',
+                  ),
+                  onChanged: widget.onChanged,
+                  onSubmitted: (_) => widget.onSubmitted?.call(),
+                  onEditingComplete: () => widget.onSubmitted?.call(),
+                ),
+              )
+                  : Flexible(
+                child: Text(
+                  widget.text,
+                  style: CustomStyles.nunitoRegular12.copyWith(
+                    color: widget.textColor,
+                  ),
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                ),
+              ),
+              SizedBox(width: 4.w),
+              GestureDetector(
+                onTap: widget.onTap,
+                child: Icon(
+                  Icons.close,
+                  size: 12.sp,
+                  color: theme.palette.icon,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -167,64 +305,6 @@ class EditProfileRow extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class EditSkillChip extends StatelessWidget {
-  final Color backgroundColor;
-  final Color textColor;
-  final String text;
-  final Function() onTap;
-
-  const EditSkillChip({
-    super.key,
-    required this.backgroundColor,
-    required this.textColor,
-    required this.text,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    var theme = CustomTheme.of(context);
-    return Container(
-      decoration: BoxDecoration(
-        color: backgroundColor,
-        borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(width: 1.r, color: theme.palette.border),
-      ),
-      child: Padding(
-        padding: .fromLTRB(8.w, 8.h, 6.w, 8.h),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: 68.w),
-          child: Row(
-            mainAxisSize: .min,
-            children: [
-              Flexible(
-                child: Text(
-                  text,
-                  style: CustomStyles.nunitoRegular12.copyWith(
-                    color: textColor,
-                  ),
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 1,
-                ),
-              ),
-              SizedBox(width: 4.w),
-              GestureDetector(
-                onTap: onTap,
-                child: Icon(
-                  Icons.close,
-                  size: 12.sp,
-                  color: theme.palette.icon,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
