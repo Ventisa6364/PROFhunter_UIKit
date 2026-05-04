@@ -27,6 +27,8 @@ export 'src/presentation/widgets/vacancy/conditions_widget.dart';
 export 'src/presentation/widgets/vacancy/contacts_widget.dart';
 export 'src/presentation/widgets/vacancy/about_company.dart';
 export 'src/presentation/widgets/vacancy/vacancy_widget.dart';
+export 'src/presentation/widgets/vacancy/editable_list_section.dart';
+export 'src/presentation/widgets/vacancy/vacancy_text_field.dart';
 
 //
 export 'src/presentation/widgets/utils/show_errors.dart';
