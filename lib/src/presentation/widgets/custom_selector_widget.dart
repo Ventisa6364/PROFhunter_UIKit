@@ -5,7 +5,7 @@ import 'package:profhunteruikit/uikit.dart';
 class CustomSelectorWidget extends StatefulWidget {
   final List<String> selectList;
   final String label;
-  final ValueChanged<String?> onChanged;
+  final ValueChanged<String?>? onChanged;
   final double width;
   final String? selectedValue;
 
@@ -13,7 +13,7 @@ class CustomSelectorWidget extends StatefulWidget {
     super.key,
     required this.selectList,
     required this.label,
-    required this.onChanged,
+    this.onChanged,
     required this.width,
     required this.selectedValue,
   });
@@ -64,7 +64,7 @@ class _CustomSelectorWidgetState extends State<CustomSelectorWidget> {
                   )
                   .toList(),
               onSelected: (value) {
-                widget.onChanged(value);
+                widget.onChanged?.call(value);
               },
               inputDecorationTheme: InputDecorationTheme(
                 filled: true,
@@ -104,9 +104,9 @@ class _CustomSelectorWidgetState extends State<CustomSelectorWidget> {
 }
 
 class CustomSelectorRegionWidget extends StatefulWidget {
-  final ValueChanged<String?> onChanged;
+  final ValueChanged<String?>? onChanged;
 
-  const CustomSelectorRegionWidget({super.key, required this.onChanged});
+  const CustomSelectorRegionWidget({super.key, this.onChanged});
 
   @override
   State<CustomSelectorRegionWidget> createState() =>
@@ -205,7 +205,7 @@ class _CustomSelectorRegionWidgetState
       ],
       label: 'Выберите регион',
       onChanged: (value) {
-        widget.onChanged(value);
+        widget.onChanged?.call(value);
       },
       width: 400.w,
       selectedValue: '',

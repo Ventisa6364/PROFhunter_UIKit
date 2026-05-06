@@ -264,7 +264,7 @@ class EditProfileRow extends StatelessWidget {
   final String title;
   final String value;
   final ValueChanged<String>? onChanged;
-  final ValueChanged<String?> onChangedRegion;
+  final ValueChanged<String?>? onChangedRegion;
   final TextEditingController controller = .new();
   final bool isRegion;
 
