@@ -275,7 +275,7 @@ class EditProfileRow extends StatelessWidget {
     required this.value,
     this.onChanged,
     this.isRegion = false,
-    required this.onChangedRegion,
+    this.onChangedRegion,
   });
 
   @override
