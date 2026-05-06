@@ -213,35 +213,35 @@ class _EditSkillChipState extends State<EditSkillChip> {
             children: [
               widget.isEditing
                   ? SizedBox(
-                width: 70.w,
-                child: TextField(
-                  controller: controller,
-                  autofocus: true,
-                  style: CustomStyles.nunitoRegular12.copyWith(
-                    color: widget.textColor,
-                  ),
-                  decoration: const InputDecoration(
-                    border: InputBorder.none,
-                    isDense: true,
-                    contentPadding: EdgeInsets.zero,
-                    hintText: 'Навык',
-                  ),
-                  onChanged: widget.onChanged,
-                  onSubmitted: (_) => widget.onSubmitted?.call(),
-                  onEditingComplete: () => widget.onSubmitted?.call(),
-                ),
-              )
+                      width: 70.w,
+                      child: TextField(
+                        controller: controller,
+                        autofocus: true,
+                        style: CustomStyles.nunitoRegular12.copyWith(
+                          color: widget.textColor,
+                        ),
+                        decoration: const InputDecoration(
+                          border: InputBorder.none,
+                          isDense: true,
+                          contentPadding: EdgeInsets.zero,
+                          hintText: 'Навык',
+                        ),
+                        onChanged: widget.onChanged,
+                        onSubmitted: (_) => widget.onSubmitted?.call(),
+                        onEditingComplete: () => widget.onSubmitted?.call(),
+                      ),
+                    )
                   : Flexible(
-                child: Text(
-                  widget.text,
-                  style: CustomStyles.nunitoRegular12.copyWith(
-                    color: widget.textColor,
-                  ),
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 1,
-                ),
-              ),
+                      child: Text(
+                        widget.text,
+                        style: CustomStyles.nunitoRegular12.copyWith(
+                          color: widget.textColor,
+                        ),
+                        textAlign: TextAlign.center,
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                      ),
+                    ),
               SizedBox(width: 4.w),
               GestureDetector(
                 onTap: widget.onTap,
@@ -264,7 +264,9 @@ class EditProfileRow extends StatelessWidget {
   final String title;
   final String value;
   final ValueChanged<String>? onChanged;
+  final ValueChanged<String?> onChangedRegion;
   final TextEditingController controller = .new();
+  final bool isRegion;
 
   EditProfileRow({
     super.key,
@@ -272,6 +274,8 @@ class EditProfileRow extends StatelessWidget {
     required this.title,
     required this.value,
     this.onChanged,
+    this.isRegion = false,
+    required this.onChangedRegion,
   });
 
   @override
@@ -296,11 +300,13 @@ class EditProfileRow extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 4.h),
-              CustomTextInput.text(
-                controller: controller,
-                textHint: title,
-                onChanged: onChanged,
-              ),
+              (!isRegion)
+                  ? CustomTextInput.text(
+                      controller: controller,
+                      textHint: title,
+                      onChanged: onChanged,
+                    )
+                  : CustomSelectorRegionWidget(onChanged: onChangedRegion),
             ],
           ),
         ),
