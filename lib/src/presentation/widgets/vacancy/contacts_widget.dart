@@ -5,15 +5,15 @@ import 'package:profhunteruikit/uikit.dart';
 class ContactsCard extends StatelessWidget {
   final String email;
   final String phone;
-  final String textButtonBottomButton;
+  final String? textBottomButton;
   final Function()? onPressedBottomButton;
 
   const ContactsCard({
     super.key,
     required this.email,
     required this.phone,
-    required this.textButtonBottomButton,
-    required this.onPressedBottomButton,
+    this.textBottomButton,
+    this.onPressedBottomButton,
   });
 
   @override
@@ -40,15 +40,16 @@ class ContactsCard extends StatelessWidget {
           Divider(height: 1.h, thickness: 1.r, color: theme.palette.border),
           _ContactRow(icon: Icons.mail_rounded, text: email),
           SizedBox(height: 18.h),
-          Center(
-            child: CustomButton.filled(
-              onPressed: onPressedBottomButton,
-              text: textButtonBottomButton,
-              theme: theme,
-              height: 48.h,
-              width: 336.w,
+          if (textBottomButton?.isNotEmpty == true)
+            Center(
+              child: CustomButton.filled(
+                onPressed: onPressedBottomButton,
+                text: textBottomButton!,
+                theme: theme,
+                height: 48.h,
+                width: 336.w,
+              ),
             ),
-          ),
         ],
       ),
     );
