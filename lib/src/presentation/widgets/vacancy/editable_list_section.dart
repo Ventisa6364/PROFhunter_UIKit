@@ -5,11 +5,13 @@ import 'package:profhunteruikit/uikit.dart';
 class EditableListSection extends StatefulWidget {
   final String title;
   final List<String> items;
+  final VoidCallback? onChanged;
 
   const EditableListSection({
     super.key,
     required this.title,
     required this.items,
+     this.onChanged,
   });
 
   @override
@@ -27,12 +29,14 @@ class _EditableListSectionState extends State<EditableListSection> {
       widget.items.add(text);
       controller.clear();
     });
+    widget.onChanged?.call;
   }
 
   void removeItem(int index) {
     setState(() {
       widget.items.removeAt(index);
     });
+    widget.onChanged?.call;
   }
 
   @override
