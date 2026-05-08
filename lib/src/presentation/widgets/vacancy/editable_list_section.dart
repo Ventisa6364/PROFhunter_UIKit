@@ -28,15 +28,16 @@ class _EditableListSectionState extends State<EditableListSection> {
     setState(() {
       widget.items.add(text);
       controller.clear();
+      widget.onChanged?.call;
     });
-    widget.onChanged?.call;
   }
 
   void removeItem(int index) {
     setState(() {
       widget.items.removeAt(index);
+      widget.onChanged?.call;
     });
-    widget.onChanged?.call;
+
   }
 
   @override
