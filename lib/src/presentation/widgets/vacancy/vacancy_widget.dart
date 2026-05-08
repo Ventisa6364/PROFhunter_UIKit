@@ -10,10 +10,10 @@ class VacancyWidget extends StatelessWidget {
   final String conditions;
   final String duties;
   final String requirements;
-  final GetPage<dynamic> onTap;
+  final VoidCallback onTap;
 
 
-  VacancyWidget({
+  const VacancyWidget({
     super.key,
     required this.onTap,
     required this.name,
@@ -28,7 +28,7 @@ class VacancyWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     var theme = CustomTheme.of(context);
     return GestureDetector(
-      onTap: () => onTap,
+      onTap: onTap,
       child: Container(
         padding: .all(16.r),
         decoration: BoxDecoration(
