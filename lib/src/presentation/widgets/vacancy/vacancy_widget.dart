@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:profhunteruikit/uikit.dart';
-import 'package:get/get.dart';
 
 class VacancyWidget extends StatelessWidget {
   final String name;
@@ -10,11 +9,12 @@ class VacancyWidget extends StatelessWidget {
   final String conditions;
   final String duties;
   final String requirements;
-  final Widget page;
+  final VoidCallback onTap;
+
 
   const VacancyWidget({
     super.key,
-    required this.page,
+    required this.onTap,
     required this.name,
     required this.salary,
     required this.employmentType,
@@ -27,7 +27,7 @@ class VacancyWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     var theme = CustomTheme.of(context);
     return GestureDetector(
-      onTap: _getVacancy,
+      onTap: onTap,
       child: Container(
         padding: .all(16.r),
         decoration: BoxDecoration(
@@ -104,8 +104,6 @@ class VacancyWidget extends StatelessWidget {
       ),
     );
   }
-
-  void _getVacancy() => Get.to(page);
 }
 
 class _VacancyRow extends StatelessWidget {
