@@ -8,6 +8,7 @@ class VacancyHeroBlock extends StatelessWidget {
   final String textChipsEmploymentType;
   final String textChipsPlace;
   final bool isCandidate;
+  final VoidCallback onTap;
 
   const VacancyHeroBlock({
     super.key,
@@ -15,7 +16,7 @@ class VacancyHeroBlock extends StatelessWidget {
     required this.textChipsSalary,
     required this.textChipsEmploymentType,
     required this.textChipsPlace,
-    this.isCandidate = true,
+    this.isCandidate = true, required this.onTap,
   });
 
   @override
@@ -66,12 +67,13 @@ class VacancyHeroBlock extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 20.h),
+          if (isCandidate)
+            SizedBox(height: 20.h),
           if (isCandidate)
             Align(
               alignment: Alignment.center,
               child: CustomButton.filled(
-                onPressed: () {},
+                onPressed: onTap,
                 text: 'Откликнуться',
                 theme: theme,
                 height: 48.h,
