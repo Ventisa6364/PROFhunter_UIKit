@@ -13,7 +13,7 @@ class VacancyWidget extends StatelessWidget {
   final GetPage<dynamic> onTap;
 
 
-  const VacancyWidget({
+  VacancyWidget({
     super.key,
     required this.onTap,
     required this.name,
