@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:profhunteruikit/uikit.dart';
 
 class VacancyWidget extends StatelessWidget {
@@ -9,7 +10,7 @@ class VacancyWidget extends StatelessWidget {
   final String conditions;
   final String duties;
   final String requirements;
-  final VoidCallback onTap;
+  final GetPage<dynamic> onTap;
 
 
   const VacancyWidget({
@@ -27,7 +28,7 @@ class VacancyWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     var theme = CustomTheme.of(context);
     return GestureDetector(
-      onTap: onTap,
+      onTap: () => onTap,
       child: Container(
         padding: .all(16.r),
         decoration: BoxDecoration(
