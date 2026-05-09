@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:profhunteruikit/uikit.dart';
 
-enum InputType { text, email }
+enum InputType { text, email, message }
 
 class CustomTextInput extends StatefulWidget {
   final TextEditingController _controller;
@@ -12,6 +12,7 @@ class CustomTextInput extends StatefulWidget {
   final TextInputType keyboardType;
   final InputType type;
   final int? maxLines;
+  final bool border;
 
   const CustomTextInput.text({
     super.key,
@@ -22,7 +23,8 @@ class CustomTextInput extends StatefulWidget {
   }) : _controller = controller,
        keyboardType = TextInputType.text,
        type = InputType.text,
-       maxLines = 1;
+       maxLines = 1,
+        border = true;
 
   const CustomTextInput.multilineText({
     super.key,
@@ -33,7 +35,8 @@ class CustomTextInput extends StatefulWidget {
   }) : _controller = controller,
         keyboardType = TextInputType.text,
         type = InputType.text,
-        maxLines = null;
+        maxLines = null,
+        border = true;
 
   const CustomTextInput.email({
     super.key,
@@ -44,7 +47,20 @@ class CustomTextInput extends StatefulWidget {
   }) : _controller = controller,
        keyboardType = TextInputType.emailAddress,
        type = InputType.email,
-       maxLines = 1;
+       maxLines = 1,
+        border = true;
+
+  const CustomTextInput.message({
+    super.key,
+    required TextEditingController controller,
+    required this.textHint,
+    this.label,
+    this.onChanged,
+  }) : _controller = controller,
+        keyboardType = TextInputType.text,
+        type = InputType.message,
+        maxLines = 1,
+        border = false;
 
   @override
   State<CustomTextInput> createState() => CustomTextInputState();
@@ -56,6 +72,9 @@ class CustomTextInputState extends State<CustomTextInput> {
   void _validate(String? value) {
     String? nextError;
 
+    if (widget.type == InputType.message) {
+      return;
+    }
     if (value == null || value.trim().isEmpty) {
       nextError = 'Поле не должно быть пустым';
     } else {
@@ -71,6 +90,10 @@ class CustomTextInputState extends State<CustomTextInput> {
             nextError = 'Минимум 2 символа';
           }
           break;
+
+          case InputType.message:
+            nextError = null;
+            break;
       }
     }
 
@@ -106,7 +129,7 @@ class CustomTextInputState extends State<CustomTextInput> {
             decoration: BoxDecoration(
               color: theme.palette.block,
               borderRadius: .circular(10.r),
-              border: .all(width: 1.r, color: theme.palette.border),
+              border: .all(width: 1.r, color: (widget.border) ? theme.palette.border : Colors.transparent),
             ),
             child: TextFormField(
               minLines: 1,
@@ -122,10 +145,10 @@ class CustomTextInputState extends State<CustomTextInput> {
               controller: widget._controller,
               autovalidateMode: .onUserInteraction,
               decoration: InputDecoration(
-                contentPadding: .symmetric(horizontal: 12.w, vertical: 16.h),
-                filled: true,
+                contentPadding: .symmetric(horizontal: 12.w, vertical: (widget.border) ? 16.h : 10.h),
+                // filled: true,
                 isDense: true,
-                fillColor: theme.palette.block,
+                fillColor: (widget.border) ? theme.palette.block : theme.palette.border.withAlpha(0x80),
                 hintText: widget.textHint,
                 hintStyle: CustomStyles.nunitoRegular12.copyWith(
                   color: theme.palette.textSecondary,
@@ -136,14 +159,14 @@ class CustomTextInputState extends State<CustomTextInput> {
                 enabledBorder: OutlineInputBorder(
                   borderSide: BorderSide(
                     width: 1.r,
-                    color: theme.palette.border,
+                    color: (widget.border) ? theme.palette.border : Colors.transparent,
                   ),
                   borderRadius: .circular(10.r),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderSide: BorderSide(
                     width: 1.r,
-                    color: theme.palette.border,
+                    color: (widget.border) ? theme.palette.border : Colors.transparent,
                   ),
                   borderRadius: .circular(10.r),
                 ),

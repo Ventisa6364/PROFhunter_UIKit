@@ -34,3 +34,7 @@ export 'src/presentation/widgets/vacancy/vacancy_loader_widget.dart';
 // utils
 export 'src/presentation/widgets/utils/show_errors.dart';
 export 'src/presentation/widgets/utils/show_loader.dart';
+
+// chat
+export 'src/presentation/widgets/chat/message_widget.dart';
+export 'src/presentation/widgets/chat/message_input_widget.dart';
