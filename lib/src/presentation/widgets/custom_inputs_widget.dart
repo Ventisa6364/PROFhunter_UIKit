@@ -146,7 +146,7 @@ class CustomTextInputState extends State<CustomTextInput> {
               autovalidateMode: .onUserInteraction,
               decoration: InputDecoration(
                 contentPadding: .symmetric(horizontal: 12.w, vertical: (widget.border) ? 16.h : 10.h),
-                // filled: true,
+                filled: true,
                 isDense: true,
                 fillColor: (widget.border) ? theme.palette.block : theme.palette.border.withAlpha(0x80),
                 hintText: widget.textHint,
