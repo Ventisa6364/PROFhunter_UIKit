@@ -1,24 +1,24 @@
 library;
 
-//
+// typography
 export 'src/presentation/typography/custom_styles.dart';
 
-//
+// theme
 export 'src/presentation/theme/palette.dart';
 export 'src/presentation/theme/extension.dart';
 
-//
+// widgets
 export 'src/presentation/widgets/custom_button.dart';
 export 'src/presentation/widgets/custom_inputs_widget.dart';
 export 'src/presentation/widgets/custom_password_inputs.dart';
 export 'src/presentation/widgets/custom_selector_widget.dart';
 export 'src/presentation/widgets/custom_app_bar.dart';
 
-//
+// profile
 export 'src/presentation/widgets/profile/profile_ui.dart';
 export 'src/presentation/widgets/profile/edit_profile_ui.dart';
 
-//
+// vacancy
 export 'src/presentation/widgets/vacancy/chips_widget.dart';
 export 'src/presentation/widgets/vacancy/info_card_widget.dart';
 export 'src/presentation/widgets/vacancy/bullet_list_widget.dart';
@@ -29,7 +29,8 @@ export 'src/presentation/widgets/vacancy/about_company.dart';
 export 'src/presentation/widgets/vacancy/vacancy_widget.dart';
 export 'src/presentation/widgets/vacancy/editable_list_section.dart';
 export 'src/presentation/widgets/vacancy/vacancy_text_field.dart';
+export 'src/presentation/widgets/vacancy/vacancy_loader_widget.dart';
 
-//
+// utils
 export 'src/presentation/widgets/utils/show_errors.dart';
 export 'src/presentation/widgets/utils/show_loader.dart';
