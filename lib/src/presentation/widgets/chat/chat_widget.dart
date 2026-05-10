@@ -21,11 +21,11 @@ class ChatWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var theme = CustomTheme.of(context);
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(color: theme.palette.block),
-      child: GestureDetector(
-        onTap: onTap,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: double.infinity,
+        decoration: BoxDecoration(color: theme.palette.block),
         child: Column(
           mainAxisAlignment: .start,
           crossAxisAlignment: .start,
