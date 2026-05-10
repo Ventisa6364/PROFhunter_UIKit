@@ -38,3 +38,4 @@ export 'src/presentation/widgets/utils/show_loader.dart';
 // chat
 export 'src/presentation/widgets/chat/message_widget.dart';
 export 'src/presentation/widgets/chat/message_input_widget.dart';
+export 'src/presentation/widgets/chat/chat_widget.dart';
