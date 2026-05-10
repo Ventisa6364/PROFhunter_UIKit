@@ -21,25 +21,28 @@ class _MessageInputWidgetState extends State<MessageInputWidget> {
       width: double.infinity,
       decoration: BoxDecoration(
         color: theme.palette.block,
-        borderRadius: BorderRadius.only(topLeft: Radius.circular(20.r), topRight: Radius.circular(20.r)),
+        borderRadius: .only(topLeft: .circular(20.r), topRight: .circular(20.r)),
         border: .all(color: theme.palette.border, width: 0.5.r),
       ),
       child: Padding(
-        padding: .fromLTRB(12.w, 4.h, 12.w, 40.h),
-        child: Row(
-          spacing: 8.w,
-          children: [
-            Expanded(
-              child: CustomTextInput.message(
-                controller: widget.controller,
-                textHint: 'Сообщение',
+        padding: MediaQuery.paddingOf(context),
+        child: Padding(
+          padding: .fromLTRB(12.w, 4.h, 12.w, 4.h),
+          child: Row(
+            spacing: 8.w,
+            children: [
+              Expanded(
+                child: CustomTextInput.message(
+                  controller: widget.controller,
+                  textHint: 'Сообщение',
+                ),
               ),
-            ),
-            GestureDetector(
-              onTap: widget.onTap,
-              child: Icon(Icons.send_rounded, size: 32.sp,),
-            ),
-          ],
+              GestureDetector(
+                onTap: widget.onTap,
+                child: Icon(Icons.send_rounded, size: 32.sp,),
+              ),
+            ],
+          ),
         ),
       ),
     );
