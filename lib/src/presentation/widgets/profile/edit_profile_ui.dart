@@ -265,6 +265,7 @@ class EditProfileRow extends StatelessWidget {
   final String value;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String?>? onChangedRegion;
+  final String? defaultValue;
   final TextEditingController controller = .new();
   final bool isRegion;
 
@@ -276,6 +277,7 @@ class EditProfileRow extends StatelessWidget {
     this.onChanged,
     this.isRegion = false,
     this.onChangedRegion,
+    this.defaultValue,
   });
 
   @override
@@ -306,7 +308,10 @@ class EditProfileRow extends StatelessWidget {
                       textHint: title,
                       onChanged: onChanged,
                     )
-                  : CustomSelectorRegionWidget(onChanged: onChangedRegion),
+                  : CustomSelectorRegionWidget(
+                      onChanged: onChangedRegion,
+                      defaultValue: defaultValue,
+                    ),
             ],
           ),
         ),
