@@ -28,6 +28,12 @@ class _CustomSelectorWidgetState extends State<CustomSelectorWidget> {
   @override
   Widget build(BuildContext context) {
     var theme = CustomTheme.of(context);
+
+    final initialValue = widget.selectedValue ?? widget.defaultValue;
+    final safeInitialValue = widget.selectList.contains(initialValue)
+        ? initialValue
+        : null;
+
     return Center(
       child: Column(
         crossAxisAlignment: .start,
@@ -47,7 +53,7 @@ class _CustomSelectorWidgetState extends State<CustomSelectorWidget> {
             ),
             child: DropdownMenu(
               width: widget.width,
-              initialSelection: widget.selectedValue ?? widget.defaultValue,
+              initialSelection: safeInitialValue,
               textStyle: CustomStyles.nunitoMedium18.copyWith(
                 color: theme.palette.text,
               ),
@@ -215,7 +221,6 @@ class _CustomSelectorRegionWidgetState
         widget.onChanged?.call(value);
       },
       width: 400.w,
-      selectedValue: '',
       defaultValue: widget.defaultValue,
     );
   }
