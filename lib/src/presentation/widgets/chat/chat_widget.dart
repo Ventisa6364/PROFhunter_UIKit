@@ -35,7 +35,7 @@ class ChatWidget extends StatelessWidget {
               padding: .symmetric(vertical: 6.h, horizontal: 12.w),
               child: ConstrainedBox(
                 constraints: BoxConstraints(
-                  maxWidth: MediaQuery.of(context).size.width * 0.9,
+                  maxWidth: MediaQuery.of(context).size.width,
                 ),
                 child: Column(
                   mainAxisAlignment: .start,
@@ -43,7 +43,8 @@ class ChatWidget extends StatelessWidget {
                   spacing: 4.h,
                   children: [
                     Text(
-                      companionName.toUpperCase(),
+                      '${companionName.toUpperCase()} / $vacancyName',
+                      overflow: TextOverflow.ellipsis,
                       style: CustomStyles.nunitoMedium22.copyWith(
                         color: theme.palette.text,
                       ),
@@ -55,6 +56,7 @@ class ChatWidget extends StatelessWidget {
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
+                    // Chip(label: Text(vacancyName)),
                   ],
                 ),
               ),

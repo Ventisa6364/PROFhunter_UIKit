@@ -38,29 +38,34 @@ class CustomAppBarWidget extends StatelessWidget
                     child: Icon(iconBtn, color: theme.palette.icon, size: 32.sp),
                   ),
                 ),
-                Column(
-                  mainAxisSize: .min,
-                  crossAxisAlignment: .start,
-                  children: [
-                    Text(
-                      title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: CustomStyles.nunitoBold28.copyWith(
-                        color: theme.palette.text,
-                      ),
-                    ),
-                    if (subtitle != null) ...[
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: MediaQuery.of(context).size.width * 0.72,
+                  ),
+                  child: Column(
+                    mainAxisSize: .min,
+                    crossAxisAlignment: .start,
+                    children: [
                       Text(
-                        subtitle!,
+                        title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: CustomStyles.nunitoMedium16.copyWith(
+                        style: CustomStyles.nunitoBold28.copyWith(
                           color: theme.palette.text,
                         ),
                       ),
+                      if (subtitle != null) ...[
+                        Text(
+                          subtitle!,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: CustomStyles.nunitoMedium16.copyWith(
+                            color: theme.palette.text,
+                          ),
+                        ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ],
             ),
