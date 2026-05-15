@@ -75,16 +75,16 @@ class VacancyHeroBlock extends StatelessWidget {
             Align(
               alignment: Alignment.center,
               child: isResponded
-                  ? CustomButton.filled(
+                  ? CustomButton.simple(
                       onPressed: onTap,
-                      text: 'Откликнуться',
+                      text: 'Отклик отправлен',
                       theme: theme,
                       height: 48.h,
                       width: 336.w,
                     )
-                  : CustomButton.simple(
+                  : CustomButton.filled(
                       onPressed: onTap,
-                      text: 'Отклик отправлен',
+                      text: 'Откликнуться',
                       theme: theme,
                       height: 48.h,
                       width: 336.w,
