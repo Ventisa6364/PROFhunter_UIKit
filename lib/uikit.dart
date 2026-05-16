@@ -19,6 +19,12 @@ export 'src/presentation/widgets/navigation_bottom_menu.dart';
 export 'src/presentation/widgets/profile/profile_ui.dart';
 export 'src/presentation/widgets/profile/edit_profile_ui.dart';
 
+// responses
+export 'src/presentation/widgets/response/company_response_card.dart';
+export 'src/presentation/widgets/response/response_info_item.dart';
+export 'src/presentation/widgets/response/responses_empty_state.dart';
+export 'src/presentation/widgets/response/responses_error_state.dart';
+
 // vacancy
 export 'src/presentation/widgets/vacancy/chips_widget.dart';
 export 'src/presentation/widgets/vacancy/info_card_widget.dart';
