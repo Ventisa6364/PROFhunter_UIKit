@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
 import 'package:profhunteruikit/src/presentation/theme/extension.dart';
 import 'package:profhunteruikit/src/presentation/typography/custom_styles.dart';
 
@@ -20,49 +19,144 @@ class ChatWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var theme = CustomTheme.of(context);
+    final theme = CustomTheme.of(context);
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
         width: double.infinity,
-        decoration: BoxDecoration(color: theme.palette.block),
-        child: Column(
-          mainAxisAlignment: .start,
-          crossAxisAlignment: .start,
+        padding: EdgeInsets.all(16.r),
+        decoration: BoxDecoration(
+          color: theme.palette.block,
+          borderRadius: BorderRadius.circular(24.r),
+          border: Border.all(
+            color: theme.palette.border,
+          ),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Divider(height: 1.h, thickness: 1.r, color: theme.palette.border),
-            Padding(
-              padding: .symmetric(vertical: 6.h, horizontal: 12.w),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: MediaQuery.of(context).size.width,
-                ),
-                child: Column(
-                  mainAxisAlignment: .start,
-                  crossAxisAlignment: .start,
-                  spacing: 4.h,
-                  children: [
-                    Text(
-                      '${companionName.toUpperCase()} / $vacancyName',
-                      overflow: TextOverflow.ellipsis,
-                      style: CustomStyles.nunitoMedium22.copyWith(
-                        color: theme.palette.text,
-                      ),
+            _ChatAvatar(
+              name: companionName,
+            ),
+
+            SizedBox(width: 12.w),
+
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _ChatHeader(
+                    companionName: companionName,
+                    vacancyName: vacancyName,
+                  ),
+
+                  SizedBox(height: 8.h),
+
+                  Text(
+                    lastMessage.isEmpty ? 'Пока нет сообщений' : lastMessage,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: CustomStyles.nunitoMedium16.copyWith(
+                      color: theme.palette.textSecondary.withAlpha(0xe0),
                     ),
-                    Text(
-                      lastMessage,
-                      style: CustomStyles.nunitoMedium16.copyWith(
-                        color: theme.palette.textSecondary.withAlpha(0xe0),
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    // Chip(label: Text(vacancyName)),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
-            Divider(height: 1.h, thickness: 1.r, color: theme.palette.border),
+
+            SizedBox(width: 8.w),
+
+            Icon(
+              Icons.chevron_right_rounded,
+              size: 24.sp,
+              color: theme.palette.icon,
+            ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ChatHeader extends StatelessWidget {
+  final String companionName;
+  final String vacancyName;
+
+  const _ChatHeader({
+    required this.companionName,
+    required this.vacancyName,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = CustomTheme.of(context);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          companionName,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: CustomStyles.nunitoMedium18.copyWith(
+            color: theme.palette.text,
+          ),
+        ),
+
+        SizedBox(height: 4.h),
+
+        Container(
+          padding: EdgeInsets.symmetric(
+            horizontal: 10.w,
+            vertical: 5.h,
+          ),
+          decoration: BoxDecoration(
+            color: theme.palette.blue.withAlpha(0x1f),
+            borderRadius: BorderRadius.circular(12.r),
+          ),
+          child: Text(
+            vacancyName,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: CustomStyles.nunitoMedium14.copyWith(
+              color: theme.palette.blue,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ChatAvatar extends StatelessWidget {
+  final String name;
+
+  const _ChatAvatar({
+    required this.name,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = CustomTheme.of(context);
+
+    final firstLetter = name.trim().isNotEmpty
+        ? name.trim()[0].toUpperCase()
+        : '?';
+
+    return Container(
+      width: 48.r,
+      height: 48.r,
+      decoration: BoxDecoration(
+        color: theme.palette.blue.withAlpha(0x1f),
+        borderRadius: BorderRadius.circular(16.r),
+      ),
+      child: Center(
+        child: Text(
+          firstLetter,
+          style: CustomStyles.nunitoMedium22.copyWith(
+            color: theme.palette.blue,
+          ),
         ),
       ),
     );
