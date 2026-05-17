@@ -25,16 +25,16 @@ class ChatWidget extends StatelessWidget {
       onTap: onTap,
       child: Container(
         width: double.infinity,
-        padding: EdgeInsets.all(16.r),
+        padding: .all(16.r),
         decoration: BoxDecoration(
           color: theme.palette.block,
-          borderRadius: BorderRadius.circular(24.r),
-          border: Border.all(
+          borderRadius:.circular(24.r),
+          border: .all(
             color: theme.palette.border,
           ),
         ),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             _ChatAvatar(
               name: companionName,
@@ -44,7 +44,7 @@ class ChatWidget extends StatelessWidget {
 
             Expanded(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: .start,
                 children: [
                   _ChatHeader(
                     companionName: companionName,
@@ -56,7 +56,7 @@ class ChatWidget extends StatelessWidget {
                   Text(
                     lastMessage.isEmpty ? 'Пока нет сообщений' : lastMessage,
                     maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
+                    overflow: .ellipsis,
                     style: CustomStyles.nunitoMedium16.copyWith(
                       color: theme.palette.textSecondary.withAlpha(0xe0),
                     ),
@@ -107,18 +107,18 @@ class _ChatHeader extends StatelessWidget {
         SizedBox(height: 4.h),
 
         Container(
-          padding: EdgeInsets.symmetric(
+          padding: .symmetric(
             horizontal: 10.w,
             vertical: 5.h,
           ),
           decoration: BoxDecoration(
             color: theme.palette.blue.withAlpha(0x1f),
-            borderRadius: BorderRadius.circular(12.r),
+            borderRadius: .circular(12.r),
           ),
           child: Text(
             vacancyName,
             maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            overflow: .ellipsis,
             style: CustomStyles.nunitoMedium14.copyWith(
               color: theme.palette.blue,
             ),
@@ -149,7 +149,7 @@ class _ChatAvatar extends StatelessWidget {
       height: 48.r,
       decoration: BoxDecoration(
         color: theme.palette.blue.withAlpha(0x1f),
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: .circular(16.r),
       ),
       child: Center(
         child: Text(
