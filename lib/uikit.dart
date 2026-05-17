@@ -34,8 +34,8 @@ export 'src/presentation/widgets/vacancy/conditions_widget.dart';
 export 'src/presentation/widgets/vacancy/contacts_widget.dart';
 export 'src/presentation/widgets/vacancy/about_company.dart';
 export 'src/presentation/widgets/vacancy/vacancy_widget.dart';
-export 'src/presentation/widgets/vacancy/editable_list_section.dart';
-export 'src/presentation/widgets/vacancy/vacancy_text_field.dart';
+export 'src/presentation/widgets/vacancy/edit/editable_list_section.dart';
+export 'src/presentation/widgets/vacancy/edit/vacancy_text_field.dart';
 export 'src/presentation/widgets/vacancy/vacancy_loader_widget.dart';
 
 // utils
