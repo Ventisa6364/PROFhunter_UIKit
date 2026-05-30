@@ -42,6 +42,7 @@ export 'src/presentation/widgets/vacancy/vacancy_loader_widget.dart';
 export 'src/presentation/widgets/utils/show_errors.dart';
 export 'src/presentation/widgets/utils/show_loader.dart';
 export 'src/presentation/widgets/utils/delete_dialog.dart';
+export 'src/presentation/widgets/utils/show_source_dialog.dart';
 
 // chat
 export 'src/presentation/widgets/chat/message_widget.dart';
