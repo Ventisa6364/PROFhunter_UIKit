@@ -319,3 +319,272 @@ class EditProfileRow extends StatelessWidget {
     );
   }
 }
+
+class ResumeBlock extends StatelessWidget {
+  const ResumeBlock({
+    super.key,
+    required this.hasResume,
+    required this.fileName,
+    required this.isLoading,
+    required this.onUpload,
+    required this.onReplace,
+    required this.onDelete,
+  });
+
+  final bool hasResume;
+  final String? fileName;
+  final bool isLoading;
+  final VoidCallback onUpload;
+  final VoidCallback onReplace;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = CustomTheme.of(context);
+
+    return Container(
+      width: double.infinity,
+      padding: .all(16.r),
+      decoration: BoxDecoration(
+        color: theme.palette.block,
+        borderRadius: .circular(16.r),
+        border: .all(color: theme.palette.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Резюме',
+            style: CustomStyles.nunitoMedium16.copyWith(
+              color: theme.palette.text,
+            ),
+          ),
+
+          SizedBox(height: 12.h),
+
+          if (hasResume)
+            _ResumeFileCard(
+              fileName: fileName ?? 'Резюме загружено',
+              isLoading: isLoading,
+              onReplace: onReplace,
+              onDelete: onDelete,
+            )
+          else
+            _EmptyResumeCard(isLoading: isLoading, onUpload: onUpload),
+        ],
+      ),
+    );
+  }
+}
+
+class _EmptyResumeCard extends StatelessWidget {
+  const _EmptyResumeCard({required this.isLoading, required this.onUpload});
+
+  final bool isLoading;
+  final VoidCallback onUpload;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = CustomTheme.of(context);
+
+    return Container(
+      width: double.infinity,
+      padding: .all(14.r),
+      decoration: BoxDecoration(
+        color: theme.palette.background,
+        borderRadius: .circular(14.r),
+        border: .all(color: theme.palette.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.description_outlined,
+            color: theme.palette.blue,
+            size: 32.sp,
+          ),
+
+          SizedBox(height: 10.h),
+
+          Text(
+            'Резюме пока не загружено',
+            style: CustomStyles.nunitoMedium16.copyWith(
+              color: theme.palette.text,
+            ),
+          ),
+
+          SizedBox(height: 4.h),
+
+          Text(
+            'Добавьте файл в формате PDF, DOC или DOCX',
+            style: CustomStyles.nunitoMedium14.copyWith(
+              color: theme.palette.textSecondary,
+            ),
+          ),
+
+          SizedBox(height: 14.h),
+
+          SizedBox(
+            width: double.infinity,
+            height: 44.h,
+            child: ElevatedButton(
+              onPressed: isLoading ? null : onUpload,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: theme.palette.blue,
+                disabledBackgroundColor: theme.palette.border,
+                shape: RoundedRectangleBorder(borderRadius: .circular(12.r)),
+              ),
+              child: isLoading
+                  ? SizedBox(
+                      width: 20.w,
+                      height: 20.h,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2.r,
+                        color: theme.palette.onBlue,
+                      ),
+                    )
+                  : Text(
+                      'Загрузить резюме',
+                      style: CustomStyles.nunitoMedium16.copyWith(
+                        color: theme.palette.blue,
+                      ),
+                    ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ResumeFileCard extends StatelessWidget {
+  const _ResumeFileCard({
+    required this.fileName,
+    required this.isLoading,
+    required this.onReplace,
+    required this.onDelete,
+  });
+
+  final String fileName;
+  final bool isLoading;
+  final VoidCallback onReplace;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = CustomTheme.of(context);
+
+    return Container(
+      width: double.infinity,
+      padding: .all(14.r),
+      decoration: BoxDecoration(
+        color: theme.palette.background,
+        borderRadius: .circular(14.r),
+        border: .all(color: theme.palette.border),
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 42.w,
+                height: 42.h,
+                decoration: BoxDecoration(
+                  color: theme.palette.blue.withValues(alpha: 0.12),
+                  borderRadius: .circular(12.r),
+                ),
+                child: Icon(
+                  Icons.insert_drive_file_outlined,
+                  color: theme.palette.blue,
+                ),
+              ),
+
+              SizedBox(width: 12.w),
+
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: .start,
+                  children: [
+                    Text(
+                      fileName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: CustomStyles.nunitoMedium16.copyWith(
+                        color: theme.palette.blue,
+                      ),
+                    ),
+
+                    SizedBox(height: 4.h),
+
+                    Text(
+                      'Файл резюме загружен',
+                      style: CustomStyles.nunitoMedium14.copyWith(
+                        color: theme.palette.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+
+          SizedBox(height: 14.h),
+
+          Row(
+            children: [
+              Expanded(
+                child: SizedBox(
+                  height: 42.h,
+                  child: OutlinedButton(
+                    onPressed: isLoading ? null : onReplace,
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(color: theme.palette.blue),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: .circular(12.r),
+                      ),
+                    ),
+                    child: Text(
+                      'Заменить',
+                      style: CustomStyles.nunitoMedium16.copyWith(
+                        color: theme.palette.blue,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+
+              SizedBox(width: 10.w),
+
+              Expanded(
+                child: SizedBox(
+                  height: 42.h,
+                  child: OutlinedButton(
+                    onPressed: isLoading ? null : onDelete,
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(color: theme.palette.error),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: .circular(12.r),
+                      ),
+                    ),
+                    child: isLoading
+                        ? SizedBox(
+                            width: 18.w,
+                            height: 18.h,
+                            child: CircularProgressIndicator(strokeWidth: 2.r),
+                          )
+                        : Text(
+                            'Удалить',
+                            style: CustomStyles.nunitoMedium16.copyWith(
+                              color: theme.palette.error,
+                            ),
+                          ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
