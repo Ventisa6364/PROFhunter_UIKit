@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get_utils/get_utils.dart';
 import 'package:profhunteruikit/src/presentation/theme/extension.dart';
 import 'package:profhunteruikit/src/presentation/typography/custom_styles.dart';
 
