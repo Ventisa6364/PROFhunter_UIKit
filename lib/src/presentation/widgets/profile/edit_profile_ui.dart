@@ -446,7 +446,7 @@ class _EmptyResumeCard extends StatelessWidget {
                   : Text(
                       'Загрузить резюме',
                       style: CustomStyles.nunitoMedium16.copyWith(
-                        color: theme.palette.blue,
+                        color: theme.palette.onBlue,
                       ),
                     ),
             ),
