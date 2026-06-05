@@ -16,42 +16,45 @@ class NavigationBottomMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = CustomTheme.of(context);
 
-    return Container(
-      margin: .fromLTRB(12.w, 0, 12.w, 12.h),
-      padding: .all(8.r),
-      decoration: BoxDecoration(
-        color: theme.palette.block,
-        borderRadius: .circular(28.r),
-        border: .all(color: theme.palette.border),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withAlpha(18),
-            blurRadius: 12.r,
-            offset: Offset(0, 8.h),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          _NavItem(
-            icon: Icons.home_rounded,
-            label: 'Главная',
-            isActive: currentIndex == 0,
-            onTap: () => onTap(0),
-          ),
-          _NavItem(
-            icon: Icons.chat_bubble_rounded,
-            label: 'Чаты',
-            isActive: currentIndex == 1,
-            onTap: () => onTap(1),
-          ),
-          _NavItem(
-            icon: Icons.person_rounded,
-            label: 'Профиль',
-            isActive: currentIndex == 2,
-            onTap: () => onTap(2),
-          ),
-        ],
+    return ColoredBox(
+      color: theme.palette.background,
+      child: Container(
+        margin: .fromLTRB(12.w, 0, 12.w, 12.h),
+        padding: .all(8.r),
+        decoration: BoxDecoration(
+          color: theme.palette.block,
+          borderRadius: .circular(28.r),
+          border: .all(color: theme.palette.border),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withAlpha(18),
+              blurRadius: 12.r,
+              offset: Offset(0, 8.h),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            _NavItem(
+              icon: Icons.home_rounded,
+              label: 'Главная',
+              isActive: currentIndex == 0,
+              onTap: () => onTap(0),
+            ),
+            _NavItem(
+              icon: Icons.chat_bubble_rounded,
+              label: 'Чаты',
+              isActive: currentIndex == 1,
+              onTap: () => onTap(1),
+            ),
+            _NavItem(
+              icon: Icons.person_rounded,
+              label: 'Профиль',
+              isActive: currentIndex == 2,
+              onTap: () => onTap(2),
+            ),
+          ],
+        ),
       ),
     );
   }
