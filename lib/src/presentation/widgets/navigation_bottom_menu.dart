@@ -17,7 +17,7 @@ class NavigationBottomMenu extends StatelessWidget {
     final theme = CustomTheme.of(context);
 
     return ColoredBox(
-      color: Colors.transparent,
+      color: theme.palette.background,
       child: Container(
         margin: .fromLTRB(12.w, 0, 12.w, 12.h),
         padding: .all(8.r),
