@@ -75,6 +75,7 @@ class VacancyHeroBlock extends StatelessWidget {
             ],
           ),
           if (isCandidate) SizedBox(height: 20.h),
+
           if (isCandidate)
             Row(
               mainAxisAlignment: .spaceBetween,
