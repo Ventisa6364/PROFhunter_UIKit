@@ -14,6 +14,7 @@ export 'src/presentation/widgets/custom_password_inputs.dart';
 export 'src/presentation/widgets/custom_selector_widget.dart';
 export 'src/presentation/widgets/custom_app_bar.dart';
 export 'src/presentation/widgets/navigation_bottom_menu.dart';
+export 'src/presentation/widgets/search_widget.dart';
 
 // profile
 export 'src/presentation/widgets/profile/profile_ui.dart';
