@@ -10,6 +10,8 @@ class VacancyHeroBlock extends StatelessWidget {
   final bool isCandidate;
   final bool isResponded;
   final VoidCallback onTap;
+  final VoidCallback onFavoriteTap;
+  final bool isFavorite;
 
   const VacancyHeroBlock({
     super.key,
@@ -20,6 +22,8 @@ class VacancyHeroBlock extends StatelessWidget {
     this.isCandidate = true,
     required this.onTap,
     required this.isResponded,
+    required this.onFavoriteTap,
+    required this.isFavorite,
   });
 
   @override
@@ -72,23 +76,47 @@ class VacancyHeroBlock extends StatelessWidget {
           ),
           if (isCandidate) SizedBox(height: 20.h),
           if (isCandidate)
-            Align(
-              alignment: Alignment.center,
-              child: isResponded
-                  ? CustomButton.simple(
-                      onPressed: onTap,
-                      text: 'Отклик отправлен',
-                      theme: theme,
-                      height: 48.h,
-                      width: 336.w,
-                    )
-                  : CustomButton.filled(
-                      onPressed: onTap,
-                      text: 'Откликнуться',
-                      theme: theme,
-                      height: 48.h,
-                      width: 336.w,
-                    ),
+            Row(
+              mainAxisAlignment: .spaceBetween,
+              children: [
+                isResponded
+                    ? CustomButton.simple(
+                        onPressed: onTap,
+                        text: 'Отклик отправлен',
+                        theme: theme,
+                        height: 48.h,
+                        width: 280.w,
+                      )
+                    : CustomButton.filled(
+                        onPressed: onTap,
+                        text: 'Откликнуться',
+                        theme: theme,
+                        height: 48.h,
+                        width: 280.w,
+                      ),
+                Container(
+                  width: 48.w,
+                  height: 48.h,
+                  decoration: BoxDecoration(
+                    border: Border.all(color: theme.palette.border, width: 1.w),
+                    borderRadius: .circular(12.r),
+                  ),
+                  child: GestureDetector(
+                    onTap: onFavoriteTap,
+                    child: (isFavorite)
+                        ? Icon(
+                            Icons.favorite,
+                            size: 32.sp,
+                            color: theme.palette.error,
+                          )
+                        : Icon(
+                            Icons.favorite_border,
+                            size: 32.sp,
+                            color: theme.palette.icon,
+                          ),
+                  ),
+                ),
+              ],
             ),
         ],
       ),
