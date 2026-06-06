@@ -105,15 +105,21 @@ class VacancyHeroBlock extends StatelessWidget {
                   child: GestureDetector(
                     onTap: onFavoriteTap,
                     child: (isFavorite)
-                        ? Icon(
-                            Icons.favorite,
-                            size: 32.sp,
-                            color: theme.palette.error,
+                        ? SizedBox.square(
+                            dimension: 48.r,
+                            child: Icon(
+                              Icons.favorite,
+                              size: 32.sp,
+                              color: theme.palette.error,
+                            ),
                           )
-                        : Icon(
-                            Icons.favorite_border,
-                            size: 32.sp,
-                            color: theme.palette.icon,
+                        : SizedBox.square(
+                            dimension: 48.r,
+                            child: Icon(
+                              Icons.favorite_border,
+                              size: 32.sp,
+                              color: theme.palette.icon,
+                            ),
                           ),
                   ),
                 ),
