@@ -44,6 +44,10 @@ export 'src/presentation/widgets/utils/show_loader.dart';
 export 'src/presentation/widgets/utils/delete_dialog.dart';
 export 'src/presentation/widgets/utils/show_source_dialog.dart';
 
+// favorite
+export 'src/presentation/widgets/vacancy/favorite/favorite_vacancy_card.dart';
+export 'src/presentation/widgets/vacancy/favorite/empty_favorites_widget.dart';
+
 // chat
 export 'src/presentation/widgets/chat/message_widget.dart';
 export 'src/presentation/widgets/chat/message_input_widget.dart';
