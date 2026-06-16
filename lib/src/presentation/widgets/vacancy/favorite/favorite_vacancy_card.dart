@@ -28,21 +28,21 @@ class FavoriteVacancyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: theme.palette.block,
-      borderRadius: BorderRadius.circular(24.r),
+      borderRadius: .circular(24.r),
       child: InkWell(
-        borderRadius: BorderRadius.circular(24.r),
+        borderRadius: .circular(24.r),
         onTap: onTap,
         child: Container(
-          padding: EdgeInsets.all(16.r),
+          padding: .fromLTRB(16.h, 0.w, 16.h, 16.w),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24.r),
-            border: Border.all(color: theme.palette.border, width: 1),
+            borderRadius: .circular(24.r),
+            border: .all(color: theme.palette.border, width: 1),
           ),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: .start,
             children: [
               Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: .start,
                 children: [
                   Expanded(
                     child: Text(
