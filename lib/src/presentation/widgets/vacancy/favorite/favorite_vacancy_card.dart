@@ -33,7 +33,7 @@ class FavoriteVacancyCard extends StatelessWidget {
         borderRadius: .circular(24.r),
         onTap: onTap,
         child: Container(
-          padding: .fromLTRB(16.h, 0.w, 16.h, 16.w),
+          padding: .all(16.r),
           decoration: BoxDecoration(
             borderRadius: .circular(24.r),
             border: .all(color: theme.palette.border, width: 1),
